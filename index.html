@@ -135,7 +135,7 @@ function resetTree(){started.fill(null);bursts.length=0}
 const bursts=[];   // 每段開始時的閃光爆發
 const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#ffcf8a','#5ff0a6','#ffe6a8','#ff7ab0','#fff1c9'];
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
-let quality=2,fpsN=0,fpsT=0;   // 2=full, 1=balanced, 0=performance mode; adapts continuously to FPS
+const quality=2; // Keep full visual quality; optimise repeated work instead of removing detail
 window.treeGesture=name=>{const i={Closed_Fist:0,Open_Palm:1,Pointing_Up:2,Victory:3,Wave:4}[name];if(i!==undefined)trigger(i)};
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='play'){resetTree();return}trigger(+b.dataset.i)});
 const soundToggle=document.getElementById('soundToggle');
@@ -153,15 +153,7 @@ const SOCKP=new Path2D('M-4.6 1 L4.6 1 Q5 1 5 2 L5 10.5 Q5.2 13 8 13.4 Q12.2 14 
 const CUFF=new Path2D('M-5.6 -1.6 h11.2 a2.4 2.4 0 0 1 0 4.8 h-11.2 a2.4 2.4 0 0 1 0 -4.8 Z');
 function frame(ms){
  const now=ms/1000,P=progress(now);
- if(!fpsT)fpsT=ms;
- fpsN++;
- if(ms-fpsT>=1800){
-  const measured=fpsN*1000/(ms-fpsT);
-  if(measured<26)quality=0;
-  else if(measured<43)quality=1;
-  else if(measured>54)quality=Math.min(2,quality+1);
-  fpsN=0;fpsT=ms;
- }
+
  let li=0;
  const nar=W<600;const base=H-(nar?165:96),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
  const ang=.5,ca=Math.cos(ang),sa=Math.sin(ang);
@@ -647,10 +639,10 @@ startBtn.addEventListener('click',async()=>{
  }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='Something went wrong: '+err.message+' · tap to retry'}
 });
 
+const handDrawing=new DrawingUtils(ctx);
 function loop(){const now=performance.now();
  if(video.currentTime!==lastTime&&now-lastInfer>=45){lastTime=video.currentTime;lastInfer=now;const r=recognizer.recognizeForVideo(video,now);ctx.clearRect(0,0,canvas.width,canvas.height);
-  if(r.landmarks.length){const h=r.landmarks[0];const du=new DrawingUtils(ctx);
-   du.drawConnectors(h,GestureRecognizer.HAND_CONNECTIONS,{color:"#ffcf6b",lineWidth:4});du.drawLandmarks(h,{color:"#ff4a5f",lineWidth:1,radius:4});
+  if(r.landmarks.length){const h=r.landmarks[0];handDrawing.drawConnectors(h,GestureRecognizer.HAND_CONNECTIONS,{color:"#ffcf6b",lineWidth:4});handDrawing.drawLandmarks(h,{color:"#ff4a5f",lineWidth:1,radius:4});
    if(isWaving(h,now))waveUntil=now+1500;
    const name=now<waveUntil?'Wave':r.gestures[0]?.[0]?.categoryName;
    seen.textContent=ZH[name]||'';
