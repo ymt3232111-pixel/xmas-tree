@@ -135,7 +135,7 @@ function resetTree(){started.fill(null);bursts.length=0}
 const bursts=[];   // 每段開始時的閃光爆發
 const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#ffcf8a','#5ff0a6','#ffe6a8','#ff7ab0','#fff1c9'];
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
-let lite=false,fpsN=0,fpsT=0;   // 手機或慢電腦：自動減少粒子
+let quality=2,fpsN=0,fpsT=0;   // 2=full, 1=balanced, 0=performance mode; adapts continuously to FPS
 window.treeGesture=name=>{const i={Closed_Fist:0,Open_Palm:1,Pointing_Up:2,Victory:3,Wave:4}[name];if(i!==undefined)trigger(i)};
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='play'){resetTree();return}trigger(+b.dataset.i)});
 const soundToggle=document.getElementById('soundToggle');
@@ -153,7 +153,15 @@ const SOCKP=new Path2D('M-4.6 1 L4.6 1 Q5 1 5 2 L5 10.5 Q5.2 13 8 13.4 Q12.2 14 
 const CUFF=new Path2D('M-5.6 -1.6 h11.2 a2.4 2.4 0 0 1 0 4.8 h-11.2 a2.4 2.4 0 0 1 0 -4.8 Z');
 function frame(ms){
  const now=ms/1000,P=progress(now);
- if(fpsN>=0){if(!fpsT)fpsT=ms;fpsN++;if(ms-fpsT>2500){if(fpsN/((ms-fpsT)/1000)<48)lite=true;fpsN=-1}}
+ if(!fpsT)fpsT=ms;
+ fpsN++;
+ if(ms-fpsT>=1800){
+  const measured=fpsN*1000/(ms-fpsT);
+  if(measured<26)quality=0;
+  else if(measured<43)quality=1;
+  else if(measured>54)quality=Math.min(2,quality+1);
+  fpsN=0;fpsT=ms;
+ }
  let li=0;
  const nar=W<600;const base=H-(nar?165:96),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
  const ang=.5,ca=Math.cos(ang),sa=Math.sin(ang);
@@ -162,13 +170,15 @@ function frame(ms){
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,base-y*S*k-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
  const u=S/300;
- for(const d of dust)if(!lite||(li++%2))dot('#9fb4ff',d.x*W,d.y*H,4*d.s*u+2,.15+.12*Math.sin(now*1.3+d.ph));
+ for(const d of dust)if(quality===2||(li++%(quality===1?2:4)===0))dot('#9fb4ff',d.x*W,d.y*H,4*d.s*u+2,.15+.12*Math.sin(now*1.3+d.ph));
  const pt=ease(P[0]);
  for(const p of trunk){if(p.y>pt*.2)continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);dot(p.c,X,Y,7*p.s*k*u+2,.45-Z*.5)}
  if(P[0]>0&&P[0]<1){const [X,Y]=proj(0,pt*.2,0);dot('#ffe2a8',X,Y,40*u,.9)}
- for(const p of leaves){if(lite&&(li++%3))continue;const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
- for(const p of lights){if(p.u>P[2])continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=.55+.45*Math.sin(now*3+p.ph);const head=P[2]<1&&P[2]-p.u<.02;dot(p.c,X,Y,(head?22:9)*k*u*(.8+.4*tw),(.85-Z*.8)*tw)}
- for(const p of orns){const q=back((P[3]-p.d)/.25);if(q<=0)continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);dot(p.c,X,Y,12*p.s*k*u*q,(.85-Z*.7));dot('#ffffff',X-1.5*u,Y-1.5*u,4*k*u*q,.6-Z*.5)}
+ for(const p of leaves){if(quality<2&&(li++%(quality===1?2:3)))continue;const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
+ let lightIndex=0;
+ for(const p of lights){if(p.u>P[2]||(quality===0&&(lightIndex++%2)))continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=.55+.45*Math.sin(now*3+p.ph);const head=P[2]<1&&P[2]-p.u<.02;dot(p.c,X,Y,(head?22:9)*k*u*(.8+.4*tw),(.85-Z*.8)*tw)}
+ let ornamentIndex=0;
+ for(const p of orns){if(quality===0&&(ornamentIndex++%2))continue;const q=back((P[3]-p.d)/.25);if(q<=0)continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);dot(p.c,X,Y,12*p.s*k*u*q,(.85-Z*.7));dot('#ffffff',X-1.5*u,Y-1.5*u,4*k*u*q,.6-Z*.5)}
  // stockings
  for(const [si,[a0,tier,dl,col]] of SOCKS.entries()){const q=back((P[3]-dl*.6)/.3);if(q<=0)continue;const y=(tierTop(tier)+tierBot(tier))/2+.01,r=surfR(y)*.82;const a=a0-ang+Math.PI*1.5;const [X,Y,k,Z]=proj(Math.cos(a)*r,y,Math.sin(a)*r);if(Z>.1)continue;sock(X,Y,14*u*k*q,col,Math.sin(now*1.4+a0)*.06,a0>0?-1:1,si)}
  // gifts, back to front
@@ -212,11 +222,11 @@ function frame(ms){
     const a=-Math.PI/2+pet*TAU/5+fi*.19;
     const ox=Math.cos(a)*4.5*scale,oy=Math.sin(a)*3.7*scale;
     dot(petals[(pet+fi)%petals.length],PX+ox,PY+oy,6.5*scale,.76*pulse*appear);
-    dot('#ffd5a3',PX+ox*.72,PY+oy*.72,1.9*scale,.42*pulse*appear);
+    if(quality>0)dot('#ffd5a3',PX+ox*.72,PY+oy*.72,1.9*scale,.42*pulse*appear);
    }
-   dot('#ffe8ad',PX,PY,2.8*scale,.9*pulse*appear);
-   // A few green leaf glints anchor each flower visually to the tree.
-   for(const side of [-1,1]){
+   if(quality>0)dot('#ffe8ad',PX,PY,2.8*scale,.9*pulse*appear);
+   // Keep the green anchors in balanced mode; omit them in performance mode.
+   if(quality>0)for(const side of [-1,1]){
     const lx=PX+side*4.7*scale,ly=PY+2.8*scale;
     dot('#55c77c',lx,ly,3.3*scale,.52*pulse*appear);
    }
@@ -396,8 +406,8 @@ function gift([gx,gz,w,d,h,turn,col,rib,y0],q,idx){if(q<=0)return;const c=Math.c
  const lidTop=[[0,0],[1,0],[1,1],[0,1]].map(v=>P3(v[0],v[1],1,LIDS));
  quad(lidTop);cx.stroke();
  cx.restore();
- // 少量細小反光點，避免整個盒面變成閃光球
- for(let i=0;i<3;i++){
+ // 少量細小反光點，低效能模式下減少繪製次數
+ if(quality>0)for(let i=0;i<(quality===2?3:1);i++){
   const uu=.18+.64*((idx*.37+i*.31)%1),vv=.2+.6*((idx*.53+i*.27)%1),r=P3(uu,vv,1,LIDS);
   const tw=.45+.35*Math.sin(now*2.2+i*1.7+idx)**2;
   dot('#ffffff',r[0],r[1],2.2*u,.32*tw);
@@ -488,6 +498,14 @@ function bow(style,x,y,s,colr){
  const pairs=[1,2,3][style%3];
  cx.save();cx.translate(x,y);
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+ if(quality===0){
+  // Low-cost satin bow: preserve the silhouette and colour without layered bezier highlights.
+  cx.fillStyle=shade(colr,1.22);
+  cx.beginPath();cx.ellipse(-s*.34,-s*.08,s*.42,s*.25,-.35,0,TAU);cx.fill();
+  cx.beginPath();cx.ellipse(s*.34,-s*.08,s*.42,s*.25,.35,0,TAU);cx.fill();
+  cx.fillStyle=shade(colr,.88);cx.beginPath();cx.ellipse(0,0,s*.16,s*.13,0,0,TAU);cx.fill();
+  cx.restore();return;
+ }
 
  // Subtle contact shadow keeps the bow attached to the lid.
  cx.save();cx.globalAlpha=.14;cx.fillStyle='#081326';
