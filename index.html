@@ -25,6 +25,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,"No
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .top{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 22px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
 h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,6.4vw,76px);line-height:1.1;color:#ffe6a8;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
+.ampersand{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(19px,2.4vw,27px);line-height:1;margin:1px 0 0 .55em;color:#ffe6a8;text-shadow:0 0 10px rgba(255,207,107,.45);pointer-events:none}
+.sound-toggle{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 18px);right:max(5vw,16px,env(safe-area-inset-right,0px));width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:rgba(255,255,255,.08);color:#ffe6a8;backdrop-filter:blur(8px);cursor:pointer;pointer-events:auto}
+.sound-toggle svg{width:20px;height:20px;display:block}
+.sound-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .top p{margin:8px 0 0;max-width:30em;color:var(--soft);font-size:15px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(5vw,16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--chip);color:var(--ink);font:600 15px Quicksand,"Noto Sans TC",sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,border-color .25s,color .25s}
@@ -35,7 +39,7 @@ h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46
 .chip.on{background:rgba(255,207,107,.18);border-color:var(--gold);color:#fff}
 .chip.play{color:var(--soft)}
 .note{position:fixed;right:max(5vw,16px);top:calc(env(safe-area-inset-top,0px) + 26px);font-size:13px;color:var(--soft);pointer-events:none}
-@media(max-width:600px){.note{display:none}.chip{padding:6px 11px;font-size:14px}.top p{font-size:14px}}
+@media(max-width:600px){.note{display:none}.chip{padding:6px 11px;font-size:14px}.top p{font-size:14px}.bar{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}.bar::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;white-space:nowrap}.ampersand{font-size:21px}}
 .cam{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 18px);width:200px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#0b1236}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
 .cam video{object-fit:cover;opacity:.45}
@@ -51,7 +55,7 @@ h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46
 .guide b{font-size:30px;font-weight:400;line-height:1.2}
 .start small{color:var(--soft);font-size:13px}
 .top,.cam,#seen,.bar{transition:opacity 1s ease .3s}
-body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
+body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar,body.intro .sound-toggle{opacity:0}
 #hint{transition:opacity .25s ease}
 .start button{font:600 20px Quicksand,sans-serif;padding:14px 30px;border-radius:999px;border:1px solid var(--gold);background:rgba(255,207,107,.18);color:#fff;cursor:pointer}
 @media(max-width:600px){#hint{max-width:calc(100vw - 140px)!important}h1{font-size:44px}.wish{font-size:24px}.cam{width:96px;top:calc(env(safe-area-inset-top,0px) + 172px)}#seen{width:96px;top:calc(env(safe-area-inset-top,0px) + 246px)}#hint{font-size:17px!important}}
@@ -61,12 +65,16 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 <canvas id="c" aria-label="Particle Christmas tree"></canvas>
 <div class="top">
   <h1>Happy Christmas</h1>
+  <div class="ampersand" aria-hidden="true">&amp;</div>
   <div class="wish">Wish you all the best</div>
   <p id="hint">Next: make a fist ✊ to grow the trunk</p>
 </div>
 <div class="cam"><video id="cam" autoplay playsinline muted></video><canvas id="hand"></canvas></div>
 <div id="seen"></div>
 <nav class="bar" id="bar"></nav>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+</button>
 <div class="start" id="startBox">
   <div class="big">Happy Christmas</div>
   <div class="sub">Build a Christmas tree with your hands. Make each gesture in front of the camera and watch the tree grow.</div>
@@ -115,7 +123,7 @@ for(let i=0;i<110;i++)snow.push({x:R(),y:R(),v:.018+R()*.03,s:.4+R()*.8,w:R()*6.
 for(let i=0;i<70;i++)dust.push({x:R(),y:R(),s:.3+R()*.6,ph:R()*6.28});
 
 const bar=document.getElementById('bar');
-bar.innerHTML=STAGES.map((s,i)=>`<button class="chip" id="st${i}" data-i="${i}"><span class="g">${s[0]}</span>${s[1]}</button>`).join('')+`<button class="chip play" id="play">Again</button><button class="chip play" id="snd" aria-label="Sound">🔊</button>`;
+bar.innerHTML=STAGES.map((s,i)=>`<button class="chip" id="st${i}" data-i="${i}"><span class="g">${s[0]}</span>${s[1]}</button>`).join('')+`<button class="chip play" id="play">Again</button>`;
 // ===== 手勢控制：每一段要等上一段長完，才能觸發下一段 =====
 const started=[null,null,null,null,null];          // 每一段開始的時間
 const NEXT_HINT=['make a fist ✊ to grow the trunk','open your hand 🖐 to grow the branches','point one finger up ☝️ to wrap the lights','make a peace sign ✌️ to hang ornaments & gifts','wave your open hand 👋 to light the star & let it snow'];
@@ -129,7 +137,9 @@ const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#ffcf8a','#5ff0a6','#ffe6a8','#ff7a
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
 let lite=false,fpsN=0,fpsT=0;   // 手機或慢電腦：自動減少粒子
 window.treeGesture=name=>{const i={Closed_Fist:0,Open_Palm:1,Pointing_Up:2,Victory:3,Wave:4}[name];if(i!==undefined)trigger(i)};
-bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='play'){resetTree();return}if(b.id==='snd'){b.textContent=window.xmasMusic?.toggle()?'🔊':'🔇';return}trigger(+b.dataset.i)});
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='play'){resetTree();return}trigger(+b.dataset.i)});
+const soundToggle=document.getElementById('soundToggle');
+soundToggle.addEventListener('click',()=>{const enabled=window.xmasMusic?.toggle();soundToggle.setAttribute('aria-label',enabled?'Mute sound':'Turn sound on');soundToggle.setAttribute('aria-pressed',String(!enabled));soundToggle.innerHTML=enabled?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>`;});
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='5')trigger(+e.key-1);if(e.key==='r')resetTree()});   // 鍵盤 1~5 也能測試
 let hintNow='',hintTo=null;
 function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.style.opacity=0;hintTo=setTimeout(()=>{hint.textContent=t;hint.style.opacity=1},250)}
