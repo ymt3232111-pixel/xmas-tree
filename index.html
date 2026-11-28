@@ -191,7 +191,7 @@ function frame(ms){
    for(const p of leaves)if(p.c!=='#ffe39a')drawLeaf(p,false);
    cx=mainCx;foliageReady=true;
   }
-  cx.drawImage(foliageCache,0,0,W,H);
+  cx.globalAlpha=1;cx.drawImage(foliageCache,0,0,W,H);
   for(const p of leaves)if(p.c==='#ffe39a')drawLeaf(p,true);
  }else{
   for(const p of leaves){const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
