@@ -212,7 +212,11 @@ function frame(ms){
    for(const {g,i} of GIFT_DRAW_ORDER)gift(g,1,i);
    cx=mainCx;giftsReady=true;
   }
-  cx.globalAlpha=1;cx.drawImage(giftCache,0,0,W,H);
+  // Cached gift artwork contains its own highlights; composite normally so
+  // the tree's additive glow layer cannot wash out ribbons and bow details.
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  cx.drawImage(giftCache,0,0,W,H);
+  cx.globalCompositeOperation='lighter';
  }else{
   for(const {g,i} of GIFT_DRAW_ORDER)gift(g,ease((P[3]-g[9]*.6)/.35),i);
  }
