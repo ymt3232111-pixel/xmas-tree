@@ -158,8 +158,8 @@ addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='5')trigger(+e.key-1);if(e.
 let hintNow='',hintTo=null;
 function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.style.opacity=0;hintTo=setTimeout(()=>{hint.textContent=t;hint.style.opacity=1},250)}
 function progress(now){return started.map((s,i)=>s===null?0:Math.min(1,(now-s)/DUR[i]))}
-let W,H,dpr,bgGradient,foliageCache,foliageReady=false;
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false}
+let W,H,dpr,bgGradient,foliageCache,foliageReady=false,giftCache,giftsReady=false;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false;giftCache=document.createElement('canvas');giftCache.width=cv.width;giftCache.height=cv.height;giftCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);giftsReady=false}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -202,8 +202,20 @@ function frame(ms){
  for(const p of orns){if(quality===0&&(ornamentIndex++%2))continue;const q=back((P[3]-p.d)/.25);if(q<=0)continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);dot(p.c,X,Y,12*p.s*k*u*q,(.85-Z*.7));dot('#ffffff',X-1.5*u,Y-1.5*u,4*k*u*q,.6-Z*.5)}
  // stockings
  for(const [si,[a0,tier,dl,col]] of SOCKS.entries()){const q=back((P[3]-dl*.6)/.3);if(q<=0)continue;const y=(tierTop(tier)+tierBot(tier))/2+.01,r=surfR(y)*.82;const a=a0-ang+Math.PI*1.5;const [X,Y,k,Z]=proj(Math.cos(a)*r,y,Math.sin(a)*r);if(Z>.1)continue;sock(X,Y,14*u*k*q,col,Math.sin(now*1.4+a0)*.06,a0>0?-1:1,si)}
- // Draw gifts in their precomputed back-to-front order; no per-frame sorting or Maps.
- for(const {g,i} of GIFT_DRAW_ORDER)gift(g,ease((P[3]-g[9]*.6)/.35),i);
+ // Gift boxes and satin bows are expensive vector drawings. Once every gift has
+ // finished appearing, rasterise the complete layer and reuse it on later frames.
+ const allGiftsFinished=P[3]>=.71;
+ if(allGiftsFinished){
+  if(!giftsReady){
+   const giftCtx=giftCache.getContext('2d');giftCtx.clearRect(0,0,W,H);
+   cx=giftCtx;cx.globalCompositeOperation='lighter';cx.globalAlpha=1;
+   for(const {g,i} of GIFT_DRAW_ORDER)gift(g,1,i);
+   cx=mainCx;giftsReady=true;
+  }
+  cx.globalAlpha=1;cx.drawImage(giftCache,0,0,W,H);
+ }else{
+  for(const {g,i} of GIFT_DRAW_ORDER)gift(g,ease((P[3]-g[9]*.6)/.35),i);
+ }
 
  // Five poinsettia accents integrated into the tree as glowing ornaments.
  // They appear with the ornaments stage and sit among the branches, not beside the gifts.
