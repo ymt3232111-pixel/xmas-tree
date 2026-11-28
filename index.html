@@ -86,7 +86,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar,body.intro .sou
 </div>
 <script>
 {
-const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const cv=document.getElementById('c');let cx=cv.getContext('2d');const mainCx=cx;
 const STAGES=[['✊','Trunk'],['🖐','Branches'],['☝️','Lights'],['✌️','Ornaments'],['👋','Star & snow']];
 const DUR=[2.6,3.8,3.4,3.2,4],HOLD=7;
 let seed=7;const R=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -158,8 +158,8 @@ addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='5')trigger(+e.key-1);if(e.
 let hintNow='',hintTo=null;
 function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.style.opacity=0;hintTo=setTimeout(()=>{hint.textContent=t;hint.style.opacity=1},250)}
 function progress(now){return started.map((s,i)=>s===null?0:Math.min(1,(now-s)/DUR[i]))}
-let W,H,dpr,bgGradient;
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44')}
+let W,H,dpr,bgGradient,foliageCache,foliageReady=false;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;mainCx.setTransform(dpr,0,0,dpr,0,0);cx=mainCx;bgGradient=cx.createLinearGradient(0,0,0,H);bgGradient.addColorStop(0,'#03061a');bgGradient.addColorStop(.7,'#0b1236');bgGradient.addColorStop(1,'#121a44');foliageCache=document.createElement('canvas');foliageCache.width=cv.width;foliageCache.height=cv.height;foliageCache.getContext('2d').setTransform(dpr,0,0,dpr,0,0);foliageReady=false}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -180,7 +180,22 @@ function frame(ms){
  const pt=ease(P[0]);
  for(const p of trunk){if(p.y>pt*.2)continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);dot(p.c,X,Y,7*p.s*k*u+2,.45-Z*.5)}
  if(P[0]>0&&P[0]<1){const [X,Y]=proj(0,pt*.2,0);dot('#ffe2a8',X,Y,40*u,.9)}
- for(const p of leaves){if(quality<2&&(li++%(quality===1?2:3)))continue;const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
+ // Foliage is the heaviest static layer. Once the branches finish growing,
+ // cache the detailed leaves in an offscreen canvas and reuse that image every frame.
+ // Golden glints remain live so the tree keeps its shimmer.
+ const drawLeaf=(p,animate)=>{const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=animate&&p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw)};
+ if(P[1]>=1){
+  if(!foliageReady){
+   const cacheCtx=foliageCache.getContext('2d');cacheCtx.clearRect(0,0,W,H);
+   cx=cacheCtx;cx.globalCompositeOperation='lighter';cx.globalAlpha=1;
+   for(const p of leaves)if(p.c!=='#ffe39a')drawLeaf(p,false);
+   cx=mainCx;foliageReady=true;
+  }
+  cx.drawImage(foliageCache,0,0,W,H);
+  for(const p of leaves)if(p.c==='#ffe39a')drawLeaf(p,true);
+ }else{
+  for(const p of leaves){const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
+ }
  let lightIndex=0;
  for(const p of lights){if(p.u>P[2]||(quality===0&&(lightIndex++%2)))continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=.55+.45*Math.sin(now*3+p.ph);const head=P[2]<1&&P[2]-p.u<.02;dot(p.c,X,Y,(head?22:9)*k*u*(.8+.4*tw),(.85-Z*.8)*tw)}
  let ornamentIndex=0;
