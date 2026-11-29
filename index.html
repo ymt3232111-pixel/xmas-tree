@@ -200,7 +200,8 @@ function frame(ms){
  cx.globalCompositeOperation='lighter';
  for(let i=0;i<34;i++){const x=W*((i*37)%101)/100,y=snowY+7+(i*17)%58;cx.globalAlpha=.12+.14*Math.sin(now*1.1+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.55,0,TAU);cx.fill()}
  cx.globalAlpha=1;
- const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,treeBase-y*S*k-Z*S*.1,k,Z]};
+ const treeHeight=1.22; // Taller, more majestic silhouette while keeping the roots planted in the snow.
+ const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,treeBase-y*S*k*treeHeight-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
  const u=S/300;
  for(const d of dust)if(quality===2||(li++%(quality===1?2:4)===0))dot('#9fb4ff',d.x*W,d.y*H,4*d.s*u+2,.15+.12*Math.sin(now*1.3+d.ph));
