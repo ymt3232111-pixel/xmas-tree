@@ -52,9 +52,10 @@ body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top 
 body.camera-visible .cam,body.camera-visible #seen{display:block}
 .cam{top:calc(env(safe-area-inset-top,0px) + 112px)}
 #seen{top:calc(env(safe-area-inset-top,0px) + 266px)}
-.camera-toggle{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 68px);right:max(5vw,16px,env(safe-area-inset-right,0px));min-height:36px;padding:0 12px;display:flex;align-items:center;gap:7px;border:1px solid var(--edge);border-radius:999px;background:rgba(255,255,255,.08);color:#ffe6a8;font:600 12px Quicksand,sans-serif;backdrop-filter:blur(8px);cursor:pointer;pointer-events:auto}
+.camera-toggle{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 68px);right:max(5vw,16px,env(safe-area-inset-right,0px));width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:rgba(255,255,255,.08);color:#ffe6a8;backdrop-filter:blur(8px);cursor:pointer;pointer-events:auto}
+.camera-toggle svg{width:20px;height:20px;display:block}
 .camera-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media(max-width:600px){.cam{width:112px;top:calc(env(safe-area-inset-top,0px) + 116px)}#seen{width:112px;top:calc(env(safe-area-inset-top,0px) + 203px)}.camera-toggle{top:calc(env(safe-area-inset-top,0px) + 68px);font-size:11px;padding:0 10px;min-height:34px}}
+@media(max-width:600px){.cam{width:112px;top:calc(env(safe-area-inset-top,0px) + 116px)}#seen{width:112px;top:calc(env(safe-area-inset-top,0px) + 203px)}.camera-toggle{top:calc(env(safe-area-inset-top,0px) + 68px)}}
   .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#ffe6a8;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
 .start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
@@ -86,7 +87,9 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar,body.intro .sou
 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound" aria-pressed="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
 </button>
-<button class="camera-toggle" id="cameraToggle" type="button" aria-label="Show camera preview" aria-pressed="false">◉ <span>Show camera</span></button>
+<button class="camera-toggle" id="cameraToggle" type="button" aria-label="Show camera preview" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>
+</button>
 <div class="start" id="startBox">
   <div class="big">Happy Christmas</div>
   <div class="sub">Build a Christmas tree with your hands. Make each gesture in front of the camera and watch the tree grow.</div>
@@ -170,7 +173,9 @@ cameraToggle.addEventListener('click',()=>{
  document.body.classList.toggle('camera-visible',visible);
  cameraToggle.setAttribute('aria-pressed',String(visible));
  cameraToggle.setAttribute('aria-label',visible?'Hide camera preview':'Show camera preview');
- cameraToggle.querySelector('span').textContent=visible?'Hide camera':'Show camera';
+ cameraToggle.innerHTML=visible
+ ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/><path d="m3 3 18 18"/></svg>'
+ : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>';
 });
 const soundToggle=document.getElementById('soundToggle');
 soundToggle.addEventListener('click',()=>{const enabled=window.xmasMusic?.toggle();soundToggle.setAttribute('aria-label',enabled?'Mute sound':'Turn sound on');soundToggle.setAttribute('aria-pressed',String(!enabled));soundToggle.innerHTML=enabled?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>`;});
