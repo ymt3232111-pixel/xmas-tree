@@ -226,7 +226,7 @@ function frame(ms){
  cx.globalCompositeOperation='lighter';
  for(let i=0;i<34;i++){const x=W*((i*37)%101)/100,y=snowY+7+(i*17)%58;cx.globalAlpha=.12+.14*Math.sin(now*1.1+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.55,0,TAU);cx.fill()}
  cx.globalAlpha=1;
- const treeHeight=1.22; // Taller, more majestic silhouette while keeping the roots planted in the snow.
+ const treeHeight=nar?1.22:1.14; // Keep the taller mobile silhouette; give the desktop star a little more headroom.
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,treeBase-y*S*k*treeHeight-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
  const u=S/300;
