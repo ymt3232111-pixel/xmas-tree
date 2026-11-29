@@ -49,7 +49,7 @@ body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top 
 #seen{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 172px);width:200px;text-align:center;font-size:13px;color:var(--soft)}
 /* Keep camera + hand tracking running, but hide the live preview and status label. */
 .cam,#seen{display:none!important}
-  .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#fff1d6;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
+  .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#ffe6a8;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
 .start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
 .start.gone{opacity:0;pointer-events:none}
@@ -642,7 +642,7 @@ function bow(style,x,y,s,colr){
   dot(BURST_C[B.i],X,Y,180*u*(.4+e),.5*(1-l));
   for(const q of burstP){const d=e*q.v*95*u;dot(q.s>1?'#ffffff':BURST_C[B.i],X+Math.cos(q.a)*d,Y+Math.sin(q.a)*d*.8,7*u*q.s,(1-l)*.9)}}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;document.body.classList.toggle('celebration',finished);setHint(nx<0?(P[4]>=1?'Happy Christmas 🎄 Tap “Again” to play once more':''):(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
+ const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
  const cur=P.findIndex(v=>v<1);STAGES.forEach((s,i)=>{const b=document.getElementById('st'+i);b.classList.toggle('on',(cur<0?i===5:i===cur&&P[i]>0));b.classList.toggle('done',P[i]>=1&&!(cur<0&&i===5))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
