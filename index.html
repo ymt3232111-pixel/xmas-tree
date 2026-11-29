@@ -188,8 +188,9 @@ function frame(ms){
  cx.moveTo(0,snowY+7);cx.bezierCurveTo(W*.045,snowY-18,W*.09,snowY-20,W*.14,snowY+2);
  cx.moveTo(W,snowY+4);cx.bezierCurveTo(W*.955,snowY-20,W*.91,snowY-17,W*.86,snowY+5);cx.stroke();
  cx.globalCompositeOperation='lighter';
- for(let i=0;i<22;i++){const side=i%2,x=side?W*(.73+((i*17)%25)/100):W*((i*17)%25)/100,y=snowY+8+(i*13)%48;dot('#ffffff',x,y,2+(i%3),.28+.18*Math.sin(now*1.2+i))}
- cx.globalCompositeOperation='lighter';
+ // Tiny snow glints use native circles here; the particle helper is declared below.
+ for(let i=0;i<22;i++){const side=i%2,x=side?W*(.73+((i*17)%25)/100):W*((i*17)%25)/100,y=snowY+8+(i*13)%48;cx.globalAlpha=.28+.18*Math.sin(now*1.2+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.5,0,TAU);cx.fill()}
+ cx.globalAlpha=1;
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,base-y*S*k-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
  const u=S/300;
@@ -644,6 +645,9 @@ window.xmasMusic={
  toggle(){on=!on;if(!started&&on)this.start();else command(on?'playVideo':'pauseVideo');return on},
  swell(){}
 };
+// Try immediately on page load. Browsers may block audible autoplay until a user gesture.
+window.xmasMusic.start();
+document.addEventListener('pointerdown',()=>{if(!started)window.xmasMusic.start()},{once:true});
 document.getElementById('startBtn').addEventListener('click',()=>window.xmasMusic.start());
 }
 </script>
