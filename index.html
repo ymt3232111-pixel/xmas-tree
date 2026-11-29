@@ -28,7 +28,7 @@ h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46
 /* Reveal the greeting only after the tree is completely finished. */
 .top h1,.top .ampersand,.top .wish{opacity:0;transform:translateY(-10px);transition:opacity 1.1s ease,transform 1.1s ease}
 body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top .wish{opacity:1;transform:translateY(0)}
-.ampersand{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(13px,1.6vw,18px);line-height:1;margin:1px 0 0 clamp(100px,27vw,240px);color:#ffe6a8;text-shadow:0 0 8px rgba(255,207,107,.4);pointer-events:none}
+.ampersand{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(13px,1.6vw,18px);line-height:1;margin:1px 0 0 calc(clamp(100px,27vw,240px) + 12px);color:#ffe6a8;text-shadow:0 0 8px rgba(255,207,107,.4);pointer-events:none}
 .sound-toggle{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 18px);right:max(5vw,16px,env(safe-area-inset-right,0px));width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:rgba(255,255,255,.08);color:#ffe6a8;backdrop-filter:blur(8px);cursor:pointer;pointer-events:auto}
 .sound-toggle svg{width:20px;height:20px;display:block}
 .sound-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -49,7 +49,7 @@ body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top 
 #seen{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 172px);width:200px;text-align:center;font-size:13px;color:var(--soft)}
 /* Keep camera + hand tracking running, but hide the live preview and status label. */
 .cam,#seen{display:none!important}
-  .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#fff1d6;text-shadow:0 0 10px rgba(255,207,107,.4)}
+  .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#fff1d6;text-shadow:0 0 12px rgba(255,207,107,.55),0 0 28px rgba(255,180,90,.25)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
 .start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
 .start.gone{opacity:0;pointer-events:none}
