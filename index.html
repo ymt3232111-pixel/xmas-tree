@@ -172,6 +172,23 @@ function frame(ms){
  const nar=W<600;const base=H-(nar?165:96),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
  const ang=.5,ca=Math.cos(ang),sa=Math.sin(ang);
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=bgGradient;cx.fillRect(0,0,W,H);
+ // Soft snowdrifts along the floor, kept to the outer edges so the presents stay clear.
+ const snowY=base+34,drift=cx.createLinearGradient(0,snowY-28,0,H);
+ drift.addColorStop(0,'#f5fbff');drift.addColorStop(.28,'#dcecff');drift.addColorStop(1,'#829bc9');
+ cx.fillStyle=drift;cx.beginPath();
+ cx.moveTo(0,H);cx.lineTo(0,snowY+7);
+ cx.bezierCurveTo(W*.045,snowY-18,W*.09,snowY-20,W*.14,snowY+2);
+ cx.bezierCurveTo(W*.19,snowY+18,W*.23,snowY-9,W*.29,snowY+8);
+ cx.lineTo(W*.29,H);cx.closePath();cx.fill();
+ cx.beginPath();cx.moveTo(W,H);cx.lineTo(W,snowY+4);
+ cx.bezierCurveTo(W*.955,snowY-20,W*.91,snowY-17,W*.86,snowY+5);
+ cx.bezierCurveTo(W*.81,snowY+19,W*.77,snowY-8,W*.71,snowY+8);
+ cx.lineTo(W*.71,H);cx.closePath();cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.78)';cx.lineWidth=2;cx.beginPath();
+ cx.moveTo(0,snowY+7);cx.bezierCurveTo(W*.045,snowY-18,W*.09,snowY-20,W*.14,snowY+2);
+ cx.moveTo(W,snowY+4);cx.bezierCurveTo(W*.955,snowY-20,W*.91,snowY-17,W*.86,snowY+5);cx.stroke();
+ cx.globalCompositeOperation='lighter';
+ for(let i=0;i<22;i++){const side=i%2,x=side?W*(.73+((i*17)%25)/100):W*((i*17)%25)/100,y=snowY+8+(i*13)%48;dot('#ffffff',x,y,2+(i%3),.28+.18*Math.sin(now*1.2+i))}
  cx.globalCompositeOperation='lighter';
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,base-y*S*k-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
@@ -615,20 +632,18 @@ function bow(style,x,y,s,colr){
 requestAnimationFrame(frame);
 }
 </script>
-<audio id="music" src="silent-night.mp3" loop preload="auto"></audio>
+<iframe id="music" title="WHAM! Last Christmas music player" width="200" height="200" allow="autoplay; encrypted-media" style="position:fixed;left:-220px;top:0;border:0;opacity:0;pointer-events:none" src="about:blank"></iframe>
 <script>
-// ===== 平安夜（Silent Night）伴奏：鋼琴主旋律＋小提琴伴奏，慢版 =====
-// 曲子是 1818 年的作品（公共財），編曲是我們自己做的，音色來自免費授權的 FluidR3 音色庫。
+// ===== WHAM! - Last Christmas (official YouTube player) =====
 {
-const audio=document.getElementById('music');let on=true,fadeTimer;
-function fadeTo(v,ms){clearInterval(fadeTimer);const from=audio.volume,t0=performance.now();
- fadeTimer=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);audio.volume=from+(v-from)*k;if(k>=1)clearInterval(fadeTimer)},50)}
+const player=document.getElementById('music');let on=true,started=false;
+const videoUrl='https://www.youtube.com/embed/E8gmARGvPlI?autoplay=1&controls=0&loop=1&playlist=E8gmARGvPlI&enablejsapi=1';
+function command(func){player.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}), 'https://www.youtube.com')}
 window.xmasMusic={
- start(){if(this.started)return;this.started=true;audio.volume=0;audio.play().then(()=>fadeTo(.6,400)).catch(e=>console.warn('music',e))},
- toggle(){on=!on;audio.muted=!on;if(on&&audio.paused){this.started=false;this.start()}return on},
- swell(){fadeTo(.9,3000)}
+ start(){if(started)return;started=true;player.src=videoUrl},
+ toggle(){on=!on;if(!started&&on)this.start();else command(on?'playVideo':'pauseVideo');return on},
+ swell(){}
 };
-// 音樂不依賴手勢辨識：就算鏡頭載入失敗，按下開始也會播放
 document.getElementById('startBtn').addEventListener('click',()=>window.xmasMusic.start());
 }
 </script>
