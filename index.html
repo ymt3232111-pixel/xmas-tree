@@ -172,24 +172,25 @@ function frame(ms){
  const nar=W<600;const base=H-(nar?165:96),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
  const ang=.5,ca=Math.cos(ang),sa=Math.sin(ang);
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=bgGradient;cx.fillRect(0,0,W,H);
- // Soft snowdrifts along the floor, kept to the outer edges so the presents stay clear.
- const snowY=base+34,drift=cx.createLinearGradient(0,snowY-28,0,H);
- drift.addColorStop(0,'#f5fbff');drift.addColorStop(.28,'#dcecff');drift.addColorStop(1,'#829bc9');
+ // A continuous, low snow blanket across the whole floor — no open trench in the middle.
+ const snowY=base+48,drift=cx.createLinearGradient(0,snowY-20,0,H);
+ drift.addColorStop(0,'#f7fbff');drift.addColorStop(.22,'#e3efff');drift.addColorStop(1,'#9aafd5');
  cx.fillStyle=drift;cx.beginPath();
- cx.moveTo(0,H);cx.lineTo(0,snowY+7);
- cx.bezierCurveTo(W*.045,snowY-18,W*.09,snowY-20,W*.14,snowY+2);
- cx.bezierCurveTo(W*.19,snowY+18,W*.23,snowY-9,W*.29,snowY+8);
- cx.lineTo(W*.29,H);cx.closePath();cx.fill();
- cx.beginPath();cx.moveTo(W,H);cx.lineTo(W,snowY+4);
- cx.bezierCurveTo(W*.955,snowY-20,W*.91,snowY-17,W*.86,snowY+5);
- cx.bezierCurveTo(W*.81,snowY+19,W*.77,snowY-8,W*.71,snowY+8);
- cx.lineTo(W*.71,H);cx.closePath();cx.fill();
- cx.strokeStyle='rgba(255,255,255,.78)';cx.lineWidth=2;cx.beginPath();
- cx.moveTo(0,snowY+7);cx.bezierCurveTo(W*.045,snowY-18,W*.09,snowY-20,W*.14,snowY+2);
- cx.moveTo(W,snowY+4);cx.bezierCurveTo(W*.955,snowY-20,W*.91,snowY-17,W*.86,snowY+5);cx.stroke();
+ cx.moveTo(0,H);cx.lineTo(0,snowY+4);
+ cx.bezierCurveTo(W*.08,snowY-14,W*.15,snowY-10,W*.23,snowY+2);
+ cx.bezierCurveTo(W*.34,snowY+15,W*.42,snowY-5,W*.52,snowY+4);
+ cx.bezierCurveTo(W*.63,snowY+14,W*.72,snowY-8,W*.81,snowY+1);
+ cx.bezierCurveTo(W*.9,snowY-13,W*.96,snowY-8,W,snowY+3);
+ cx.lineTo(W,H);cx.closePath();cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.82)';cx.lineWidth=2;cx.beginPath();
+ cx.moveTo(0,snowY+4);
+ cx.bezierCurveTo(W*.08,snowY-14,W*.15,snowY-10,W*.23,snowY+2);
+ cx.bezierCurveTo(W*.34,snowY+15,W*.42,snowY-5,W*.52,snowY+4);
+ cx.bezierCurveTo(W*.63,snowY+14,W*.72,snowY-8,W*.81,snowY+1);
+ cx.bezierCurveTo(W*.9,snowY-13,W*.96,snowY-8,W,snowY+3);cx.stroke();
  cx.globalCompositeOperation='lighter';
- // Tiny snow glints use native circles here; the particle helper is declared below.
- for(let i=0;i<22;i++){const side=i%2,x=side?W*(.73+((i*17)%25)/100):W*((i*17)%25)/100,y=snowY+8+(i*13)%48;cx.globalAlpha=.28+.18*Math.sin(now*1.2+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.5,0,TAU);cx.fill()}
+ // A few tiny glints scattered along the snow surface.
+ for(let i=0;i<26;i++){const x=W*((i*37)%101)/100,y=snowY+10+(i*13)%42;cx.globalAlpha=.2+.16*Math.sin(now*1.2+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.5,0,TAU);cx.fill()}
  cx.globalAlpha=1;
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,base-y*S*k-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
