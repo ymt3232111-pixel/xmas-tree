@@ -44,6 +44,8 @@ h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
 .cam video{object-fit:cover;opacity:.45}
 #seen{position:fixed;right:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 172px);width:200px;text-align:center;font-size:13px;color:var(--soft)}
+/* Keep camera + hand tracking running, but hide the live preview and status label. */
+.cam,#seen{display:none!important}
   .wish{font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:2px 0 0 .6em;color:#fff1d6;text-shadow:0 0 10px rgba(255,207,107,.4)}
 #hint{color:var(--gold)!important;font-size:20px!important;font-weight:600;letter-spacing:.01em;margin-top:14px!important;max-width:min(22em,calc(50vw - 200px))!important;line-height:1.35}
 .start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,28,72,.82),rgba(3,6,26,.94));transition:opacity .9s ease}
