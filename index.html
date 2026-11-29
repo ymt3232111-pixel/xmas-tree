@@ -195,7 +195,7 @@ function frame(ms){
  const now=ms/1000,P=progress(now);
 
  let li=0;
- const nar=W<600;const base=H-(nar?165:96),treeBase=base+(nar?54:0),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
+ const nar=W<600;const base=H-(nar?165:96),treeBase=base+(nar?54:24),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
  const ang=.5,ca=Math.cos(ang),sa=Math.sin(ang);
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=bgGradient;cx.fillRect(0,0,W,H);
  // Layered winter landscape: distant rolling snow hills and a broad foreground drift.
