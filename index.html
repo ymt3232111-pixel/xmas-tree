@@ -172,25 +172,33 @@ function frame(ms){
  const nar=W<600;const base=H-(nar?165:96),S=Math.min(W*(nar?.98:1.02),(base-(nar?150:80))/1.05),cxs=W/2;
  const ang=.5,ca=Math.cos(ang),sa=Math.sin(ang);
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=bgGradient;cx.fillRect(0,0,W,H);
- // A continuous, low snow blanket across the whole floor — no open trench in the middle.
- const snowY=base+48,drift=cx.createLinearGradient(0,snowY-20,0,H);
- drift.addColorStop(0,'#f7fbff');drift.addColorStop(.22,'#e3efff');drift.addColorStop(1,'#9aafd5');
- cx.fillStyle=drift;cx.beginPath();
- cx.moveTo(0,H);cx.lineTo(0,snowY+4);
- cx.bezierCurveTo(W*.08,snowY-14,W*.15,snowY-10,W*.23,snowY+2);
- cx.bezierCurveTo(W*.34,snowY+15,W*.42,snowY-5,W*.52,snowY+4);
- cx.bezierCurveTo(W*.63,snowY+14,W*.72,snowY-8,W*.81,snowY+1);
- cx.bezierCurveTo(W*.9,snowY-13,W*.96,snowY-8,W,snowY+3);
+ // Layered winter landscape: distant rolling snow hills and a broad foreground drift.
+ const horizon=base+5;
+ const far=cx.createLinearGradient(0,horizon-65,0,H);
+ far.addColorStop(0,'#18233a');far.addColorStop(.18,'#34435d');far.addColorStop(.55,'#9aaac2');far.addColorStop(1,'#e7efff');
+ cx.fillStyle=far;cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,horizon+12);
+ cx.bezierCurveTo(W*.13,horizon-35,W*.23,horizon-30,W*.36,horizon+4);
+ cx.bezierCurveTo(W*.52,horizon+30,W*.66,horizon-28,W*.79,horizon-2);
+ cx.bezierCurveTo(W*.89,horizon-25,W*.95,horizon-18,W,horizon+8);
  cx.lineTo(W,H);cx.closePath();cx.fill();
- cx.strokeStyle='rgba(255,255,255,.82)';cx.lineWidth=2;cx.beginPath();
- cx.moveTo(0,snowY+4);
- cx.bezierCurveTo(W*.08,snowY-14,W*.15,snowY-10,W*.23,snowY+2);
- cx.bezierCurveTo(W*.34,snowY+15,W*.42,snowY-5,W*.52,snowY+4);
- cx.bezierCurveTo(W*.63,snowY+14,W*.72,snowY-8,W*.81,snowY+1);
- cx.bezierCurveTo(W*.9,snowY-13,W*.96,snowY-8,W,snowY+3);cx.stroke();
+ // Distant ridge gives the snowfield depth without competing with the tree.
+ cx.strokeStyle='rgba(225,238,255,.24)';cx.lineWidth=1.2;cx.beginPath();
+ cx.moveTo(0,horizon+12);cx.bezierCurveTo(W*.13,horizon-35,W*.23,horizon-30,W*.36,horizon+4);
+ cx.bezierCurveTo(W*.52,horizon+30,W*.66,horizon-28,W*.79,horizon-2);
+ cx.bezierCurveTo(W*.89,horizon-25,W*.95,horizon-18,W,horizon+8);cx.stroke();
+ const snowY=base+54,front=cx.createLinearGradient(0,snowY-24,0,H);
+ front.addColorStop(0,'#f7fbff');front.addColorStop(.16,'#e7f0ff');front.addColorStop(.58,'#c4d2e8');front.addColorStop(1,'#7f91b2');
+ cx.fillStyle=front;cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,snowY+2);
+ cx.bezierCurveTo(W*.12,snowY-18,W*.22,snowY-12,W*.34,snowY+2);
+ cx.bezierCurveTo(W*.48,snowY+20,W*.59,snowY-10,W*.72,snowY+1);
+ cx.bezierCurveTo(W*.84,snowY-16,W*.93,snowY-9,W,snowY+4);
+ cx.lineTo(W,H);cx.closePath();cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.72)';cx.lineWidth=1.8;cx.beginPath();
+ cx.moveTo(0,snowY+2);cx.bezierCurveTo(W*.12,snowY-18,W*.22,snowY-12,W*.34,snowY+2);
+ cx.bezierCurveTo(W*.48,snowY+20,W*.59,snowY-10,W*.72,snowY+1);
+ cx.bezierCurveTo(W*.84,snowY-16,W*.93,snowY-9,W,snowY+4);cx.stroke();
  cx.globalCompositeOperation='lighter';
- // A few tiny glints scattered along the snow surface.
- for(let i=0;i<26;i++){const x=W*((i*37)%101)/100,y=snowY+10+(i*13)%42;cx.globalAlpha=.2+.16*Math.sin(now*1.2+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.5,0,TAU);cx.fill()}
+ for(let i=0;i<34;i++){const x=W*((i*37)%101)/100,y=snowY+7+(i*17)%58;cx.globalAlpha=.12+.14*Math.sin(now*1.1+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.55,0,TAU);cx.fill()}
  cx.globalAlpha=1;
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,base-y*S*k-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
@@ -634,21 +642,20 @@ function bow(style,x,y,s,colr){
 requestAnimationFrame(frame);
 }
 </script>
-<iframe id="music" title="WHAM! Last Christmas music player" width="200" height="200" allow="autoplay; encrypted-media" style="position:fixed;left:-220px;top:0;border:0;opacity:0;pointer-events:none" src="about:blank"></iframe>
+<iframe id="music" title="WHAM! Last Christmas music player" width="200" height="200" allow="autoplay; encrypted-media" style="position:fixed;left:-220px;top:0;border:0;opacity:0;pointer-events:none" src="https://www.youtube.com/embed/E8gmARGvPlI?autoplay=0&controls=0&loop=1&playlist=E8gmARGvPlI&enablejsapi=1&origin=https%3A%2F%2Fymt3232111-pixel.github.io"></iframe>
 <script>
-// ===== WHAM! - Last Christmas (official YouTube player) =====
+// ===== WHAM! - Last Christmas: player is ready before the user presses Start =====
 {
-const player=document.getElementById('music');let on=true,started=false;
-const videoUrl='https://www.youtube.com/embed/E8gmARGvPlI?autoplay=1&controls=0&loop=1&playlist=E8gmARGvPlI&enablejsapi=1';
-function command(func){player.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}), 'https://www.youtube.com')}
+const player=document.getElementById('music');let on=false,ready=false;
+player.addEventListener('load',()=>{ready=true});
+function command(func){if(!ready)return false;player.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}), 'https://www.youtube.com');return true}
 window.xmasMusic={
- start(){if(started)return;started=true;player.src=videoUrl},
- toggle(){on=!on;if(!started&&on)this.start();else command(on?'playVideo':'pauseVideo');return on},
+ start(){on=true;if(!command('playVideo')){player.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1}), 'https://www.youtube.com')}return on},
+ toggle(){on=!on;if(on){if(!command('playVideo'))player.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), 'https://www.youtube.com')}else command('pauseVideo');return on},
  swell(){}
 };
-// Try immediately on page load. Browsers may block audible autoplay until a user gesture.
-window.xmasMusic.start();
-document.addEventListener('pointerdown',()=>{if(!started)window.xmasMusic.start()},{once:true});
+// Do not falsely mark a blocked page-load autoplay attempt as "started".
+// The Start-camera button is a direct user gesture and can start the already-loaded player.
 document.getElementById('startBtn').addEventListener('click',()=>window.xmasMusic.start());
 }
 </script>
