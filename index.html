@@ -122,13 +122,13 @@ const tierTop=i=>.14+(i+1)*.82/TIERS+.055, tierBot=i=>.14+i*.82/TIERS-.025;
 function surfR(y){let m=0;for(let i=0;i<TIERS;i++){const t=tierTop(i),b=tierBot(i);if(y<=t&&y>=b){const f=(t-y)/(t-b);m=Math.max(m,tierR(i)*Math.pow(f,.85))}}return m}
 const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,0);
 for(let i=0;i<5600;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
- leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#fff1c2':edge?(R()<.5?'#ffffff':'#dce5f2'):['#f8fbff','#cbd5e4','#ffffff','#aebbd0'][(R()*4)|0],s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
-const warm=['#fff8df','#ffd36e','#fff0bd','#e9b84f'];
-for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*7.2;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
-const oc=['#fff7df','#d8e1ef','#f3c96b','#ffffff','#c4cedd'];
+ leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#eaf5ff':(h>.72?['#ffffff','#f4f9ff','#dceeff'][(R()*3)|0]:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff'][(R()*4)|0]:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
+const warm=['#ffffff','#d9edff','#a9d4ff','#f3f8ff'];
+for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*5.4;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
+const oc=['#ffffff','#d9edff','#a9d4ff','#f3f8ff','#8db9ed'];
 for(let i=0;i<56;i++){const tier=(R()*TIERS)|0;const y=tierBot(tier)+.012+R()*.02;const r=tierR(tier)*.93;const a=R()*TAU;orns.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,d:R()*.6,c:oc[i%oc.length],s:1.7+R()*1.2})}
 // gifts: solid boxes, irregular sizes and turns; [x,z,w,d,h,turn,colour,ribbon,y0,delay]
-const GIFTS=[[-.33,.0,.16,.14,.12,.38,'#e8edf5','#e8bd62',0,.05],[-.33,.0,.08,.08,.07,-.25,'#c7d2e2','#fffaf0',.1296,.45],[-.26,-.16,.12,.11,.09,-.18,'#fff4dc','#e8bd62',0,.2],[-.1,-.3,.1,.09,.06,.3,'#dce5f2','#fffaf0',0,.35],[.04,-.33,.15,.1,.07,.1,'#e8bd62','#e8edf5',0,.3],[.2,-.28,.09,.1,.13,-.5,'#aebbd0','#e8bd62',0,.42],[.31,-.14,.15,.14,.16,-.42,'#dce5f2','#fffaf0',0,.12],[.38,.2,.12,.1,.1,.2,'#e8edf5','#fffaf0',0,.25],[-.18,-.05,.11,.1,.14,.55,'#fffaf0','#e8edf5',0,.5],[.12,-.12,.12,.12,.1,-.1,'#c7d2e2','#e8bd62',0,.15],[-.27,.16,.11,.12,.09,-.6,'#e8bd62','#fff4dc',0,.28],[-.02,-.42,.07,.07,.05,.8,'#e8edf5','#e8bd62',0,.55],[.31,-.14,.07,.07,.06,.3,'#fff4dc','#e8bd62',.1728,.6],[-.22,-.38,.12,.1,.08,.25,'#c7d2e2','#e8edf5',0,.33],[-.03,-.17,.13,.11,.11,-.3,'#aebbd0','#fffaf0',0,.18],[.12,-.46,.09,.08,.06,-.2,'#fff4dc','#fffaf0',0,.48]];
+const GIFTS=[[-.33,.0,.16,.14,.12,.38,'#e8edf5','#e8bd62',0,.05],[-.26,-.16,.12,.11,.09,-.18,'#fff4dc','#e8bd62',0,.2],[-.1,-.3,.1,.09,.06,.3,'#dce5f2','#fffaf0',0,.35],[.04,-.33,.15,.1,.07,.1,'#e8bd62','#e8edf5',0,.3],[.2,-.28,.09,.1,.13,-.5,'#aebbd0','#e8bd62',0,.42],[.31,-.14,.15,.14,.16,-.42,'#dce5f2','#fffaf0',0,.12],[.38,.2,.12,.1,.1,.2,'#e8edf5','#fffaf0',0,.25],[-.18,-.05,.11,.1,.14,.55,'#fffaf0','#e8edf5',0,.5],[.12,-.12,.12,.12,.1,-.1,'#c7d2e2','#e8bd62',0,.15],[-.27,.16,.11,.12,.09,-.6,'#e8bd62','#fff4dc',0,.28],[-.02,-.42,.07,.07,.05,.8,'#e8edf5','#e8bd62',0,.55],[-.22,-.38,.12,.1,.08,.25,'#c7d2e2','#e8edf5',0,.33],[-.03,-.17,.13,.11,.11,-.3,'#aebbd0','#fffaf0',0,.18],[.12,-.46,.09,.08,.06,-.2,'#fff4dc','#fffaf0',0,.48]];
 // Precompute gift draw order once: their depth never changes during the animation.
 const GIFT_DRAW_ORDER=(()=>{
  const ca=Math.cos(.5),sa=Math.sin(.5),parents=new Map([[1,0],[13,6]]);
@@ -146,8 +146,8 @@ const GIFT_DRAW_ORDER=(()=>{
 // stockings hang on the front edges of the tiers
 const SOCKS=[[-.95,1,.5,'#e8edf5'],[.85,2,.2,'#e8edf5'],[-.8,3,.65,'#fff4dc'],[.7,4,.35,'#e8edf5'],[-.45,5,.8,'#fff4dc']];
 // star: particles along a 5-point outline and inside, in screen space
-for(let i=0;i<1400;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.35;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.48?'#ffffff':R()<.75?'#fff0c2':'#e8bd62',s:inner?.6:.8+R()*.5})}
-for(let i=0;i<85;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#fff0c2',s:.5+R()*.5});
+for(let i=0;i<2200;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.72;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.58?'#ffffff':R()<.9?'#cfe7ff':'#e9f4ff',s:inner?.6:.8+R()*.5})}
+for(let i=0;i<110;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#dceeff',s:.55+R()*.55});
 for(let i=0;i<110;i++)snow.push({x:R(),y:R(),v:.018+R()*.03,s:.4+R()*.8,w:R()*6.28,rot:R()*6.28,vr:(R()-.5)*.8});
 for(let i=0;i<70;i++)dust.push({x:R(),y:R(),s:.3+R()*.6,ph:R()*6.28});
 
@@ -257,9 +257,9 @@ function frame(ms){
   cx.save();cx.globalCompositeOperation='lighter';cx.beginPath();const garlandPts=[];
   for(const p of lights){if(p.u>P[2])break;const [X,Y,k,Z]=proj(p.x,p.y,p.z);garlandPts.push([X,Y])}
   if(garlandPts.length>1){cx.moveTo(garlandPts[0][0],garlandPts[0][1]);for(let gi=1;gi<garlandPts.length-1;gi++){const mx=(garlandPts[gi][0]+garlandPts[gi+1][0])/2,my=(garlandPts[gi][1]+garlandPts[gi+1][1])/2;cx.quadraticCurveTo(garlandPts[gi][0],garlandPts[gi][1],mx,my)}const last=garlandPts[garlandPts.length-1];cx.lineTo(last[0],last[1])}
-  cx.strokeStyle='rgba(255,211,110,.30)';cx.lineWidth=Math.max(5,7*u);cx.shadowColor='rgba(255,190,70,.9)';cx.shadowBlur=18*u;cx.stroke();
-  cx.strokeStyle='rgba(255,211,110,.86)';cx.lineWidth=Math.max(2,2.7*u);cx.shadowBlur=8*u;cx.stroke();
-  cx.strokeStyle='rgba(255,250,230,.82)';cx.lineWidth=Math.max(.7,1*u);cx.shadowBlur=3*u;cx.stroke();cx.restore();
+  cx.strokeStyle='rgba(255,211,110,.30)';cx.lineWidth=Math.max(8,10.5*u);cx.shadowColor='rgba(255,190,70,.9)';cx.shadowBlur=18*u;cx.stroke();
+  cx.strokeStyle='rgba(255,211,110,.86)';cx.lineWidth=Math.max(3.4,4.2*u);cx.shadowBlur=8*u;cx.stroke();
+  cx.strokeStyle='rgba(255,250,230,.82)';cx.lineWidth=Math.max(1.2,1.6*u);cx.shadowBlur=3*u;cx.stroke();cx.restore();
  }
  for(const p of lights){if(p.u>P[2])continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=.55+.45*Math.sin(now*3+p.ph);const head=P[2]<1&&P[2]-p.u<.02;dot(p.c,X,Y,(head?18:7)*k*u*(.8+.4*tw),(.9-Z*.72)*tw)}
  let ornamentIndex=0;
@@ -662,9 +662,9 @@ function bow(style,x,y,s,colr){
 }
  // particle star
  const ps=back(P[4]*1.5);
- if(ps>0){const [X,Y]=proj(0,1.0,0);const rr=25*u*ps;dot('#fff0c2',X,Y,24*u*ps,.18+.06*Math.sin(now*2));
+ if(ps>0){const [X,Y]=proj(0,1.0,0);const rr=29*u*ps;dot('#e8f4ff',X,Y,30*u*ps,.24+.08*Math.sin(now*2));
   for(const p of star){if(p.ray){const l=((now*p.sp+p.ph)%1);const d=rr*(1.1+l*2.4);dot(p.c,X+Math.cos(p.a+ang*.3)*d,Y+Math.sin(p.a+ang*.3)*d,2.4*u*p.s,(1-l)*.58*ps);continue}
-   const tw=.6+.4*Math.sin(now*5+p.ph);dot(p.c,X+p.x*rr,Y+p.y*rr,1.55*u*p.s*(.8+.4*tw),.78*tw)}}
+   const tw=.6+.4*Math.sin(now*5+p.ph);dot(p.c,X+p.x*rr,Y+p.y*rr,2.05*u*p.s*(.8+.4*tw),.86*tw)}}
  // snow: few faint flakes
  if(P[4]>0){cx.globalCompositeOperation='source-over';const al=Math.min(1,P[4]*2);for(const f of snow){const y=((f.y+(reduce?0:now*f.v))%1.05)-.03;const x=f.x+Math.sin(now*.6+f.w)*.012;const sz=(3+4*f.s)*u+3;const sh=.5+.5*Math.sin(now*2.2+f.w*7);cx.globalCompositeOperation='lighter';dot('#cfe0ff',x*W,y*H,sz*2.4,al*.18*sh);cx.globalCompositeOperation='source-over';cx.save();cx.globalAlpha=al*(.28+.22*f.s)*(.75+.25*sh);cx.translate(x*W,y*H);cx.rotate(f.rot+now*f.vr);cx.drawImage(flake,-sz/2,-sz/2,sz,sz);cx.restore()}}
  cx.globalCompositeOperation='lighter';
