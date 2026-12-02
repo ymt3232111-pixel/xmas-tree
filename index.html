@@ -288,7 +288,7 @@ function frame(ms){
   // Keep the lower half exactly as before; gently taper only the final two
   // upper turns so the garland narrows naturally towards the star.
   if(garlandPts.length>1){
-   const taperAt=t=>t<=.5?1:1-.42*ease((t-.5)/.5);
+   const taperAt=t=>t<=.5?1:1-.62*ease((t-.5)/.5);
    const passes=[
     {colour:'rgba(255,211,110,.24)',width:Math.max(4.8,6.2*u),glow:13},
     {colour:'rgba(255,211,110,.78)',width:Math.max(2.2,2.8*u),glow:6},
