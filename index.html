@@ -124,7 +124,7 @@ const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,
 for(let i=0;i<5600;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#fff1c2':edge?(R()<.5?'#ffffff':'#dce5f2'):['#f8fbff','#cbd5e4','#ffffff','#aebbd0'][(R()*4)|0],s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
 const warm=['#fff8df','#ffd36e','#fff0bd','#e9b84f'];
-for(let i=0;i<540;i++){const u=i/360;const y=.17+u*.8;const r=surfR(y)*.96+.012;const a=u*TAU*6.5;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
+for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*6.5;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
 const oc=['#fff7df','#d8e1ef','#f3c96b','#ffffff','#c4cedd'];
 for(let i=0;i<56;i++){const tier=(R()*TIERS)|0;const y=tierBot(tier)+.012+R()*.02;const r=tierR(tier)*.93;const a=R()*TAU;orns.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,d:R()*.6,c:oc[i%oc.length],s:1.7+R()*1.2})}
 // gifts: solid boxes, irregular sizes and turns; [x,z,w,d,h,turn,colour,ribbon,y0,delay]
