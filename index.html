@@ -727,7 +727,8 @@ startBtn.addEventListener('click',async()=>{
   startBtn.textContent='Turning on camera…';
   video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480}});
   await video.play();canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  window.setCameraPreview(true); // Show the preview automatically when the experience begins.
+  document.body.classList.add('camera-visible');
+  document.getElementById('cameraToggle')?.setAttribute('aria-pressed','true'); // Show preview without crossing script scopes.
   startBox.classList.add('gone');document.body.classList.remove('intro');setTimeout(()=>startBox.remove(),1000);requestAnimationFrame(loop);
  }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='Something went wrong: '+err.message+' · tap to retry'}
 });
