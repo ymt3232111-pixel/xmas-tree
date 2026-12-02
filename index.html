@@ -125,7 +125,7 @@ for(let i=0;i<10500;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#eaf5ff':(h>.72?['#ffffff','#f4f9ff','#dceeff'][(R()*3)|0]:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff'][(R()*4)|0]:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
 // A second, finer layer adds density without altering the random sequence
 // used by gifts, ornaments or the other interactive stages.
-const extraLeafCount=window.matchMedia('(max-width: 600px)').matches?1800:3300;
+const extraLeafCount=window.matchMedia('(max-width: 600px)').matches?3200:3300;
 let leafSeed=24681357;const LR=()=> (leafSeed=leafSeed*16807%2147483647)/2147483647;
 for(let i=0;i<extraLeafCount;i++){
  let q=LR()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}
