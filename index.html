@@ -24,7 +24,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,"Noto Sans TC",system-ui,sans-serif;overflow:hidden}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .top{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 22px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
-h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,6.4vw,76px);line-height:1.1;color:#fff2d0;text-shadow:0 0 12px rgba(255,244,220,.55),0 0 28px rgba(232,189,98,.28)}
+h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(40px,5.5vw,66px);line-height:1.1;color:#fff2d0;text-shadow:0 0 12px rgba(255,244,220,.55),0 0 28px rgba(232,189,98,.28)}
 /* Reveal the greeting only after the tree is completely finished. */
 .top h1,.top .ampersand,.top .wish{opacity:0;transform:translateY(-10px);transition:opacity 1.1s ease,transform 1.1s ease}
 body.celebration .top h1,body.celebration .top .ampersand,body.celebration .top .wish{opacity:1;transform:translateY(0)}
@@ -114,14 +114,14 @@ function sprite(col){if(spr[col])return spr[col];const s=document.createElement(
 const flake=(()=>{const s=document.createElement('canvas');s.width=s.height=48;const g=s.getContext('2d');g.translate(24,24);g.strokeStyle='rgba(235,242,255,.9)';g.lineWidth=1.6;g.lineCap='round';for(let i=0;i<6;i++){g.rotate(TAU/6);g.beginPath();g.moveTo(0,0);g.lineTo(0,-19);g.moveTo(0,-11);g.lineTo(-5,-15);g.moveTo(0,-11);g.lineTo(5,-15);g.stroke()}const gr=g.createRadialGradient(0,0,0,0,0,10);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(-10,-10,20,20);return s})();
 
 const trunk=[],leaves=[],lights=[],orns=[],gifts=[],star=[],snow=[],dust=[];
-for(let i=0;i<320;i++){const y=R()*.2,a=R()*TAU,r=(.06-y*.12)*Math.sqrt(R());trunk.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,c:R()<.75?'#b8743a':'#ffcf8a',s:.6+R()*.6})}
+for(let i=0;i<420;i++){const y=R()*.2,a=R()*TAU,r=(.072-y*.12)*Math.sqrt(R());trunk.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,c:R()<.75?'#b8743a':'#ffcf8a',s:.6+R()*.6})}
 // tiered branches: 7 stacked skirts, each flaring out with a drooping edge
 const TIERS=7,greens=['#f8fbff','#cbd5e4','#ffffff','#9eacc2','#e9edf5'];
-const tierR=i=>.46*(1-i/TIERS)+.06; // bottom tier widest
+const tierR=i=>.50*(1-i/TIERS)+.065; // bottom tier widest
 const tierTop=i=>.14+(i+1)*.82/TIERS+.035, tierBot=i=>.14+i*.82/TIERS-.01;
 function surfR(y){let m=0;for(let i=0;i<TIERS;i++){const t=tierTop(i),b=tierBot(i);if(y<=t&&y>=b){const f=(t-y)/(t-b);m=Math.max(m,tierR(i)*Math.pow(f,.85))}}return m}
 const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,0);
-for(let i=0;i<3000;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
+for(let i=0;i<5600;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#fff1c2':edge?(R()<.5?'#ffffff':'#dce5f2'):['#f8fbff','#cbd5e4','#ffffff','#aebbd0'][(R()*4)|0],s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
 const warm=['#fff8df','#ffd36e','#fff0bd','#e9b84f'];
 for(let i=0;i<540;i++){const u=i/360;const y=.17+u*.8;const r=surfR(y)*.96+.012;const a=u*TAU*6.5;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
@@ -146,8 +146,8 @@ const GIFT_DRAW_ORDER=(()=>{
 // stockings hang on the front edges of the tiers
 const SOCKS=[[-.95,1,.5,'#e8edf5'],[.85,2,.2,'#e8edf5'],[-.8,3,.65,'#fff4dc'],[.7,4,.35,'#e8edf5'],[-.45,5,.8,'#fff4dc']];
 // star: particles along a 5-point outline and inside, in screen space
-for(let i=0;i<680;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.35;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.48?'#ffffff':R()<.75?'#fff0c2':'#e8bd62',s:inner?.6:.8+R()*.5})}
-for(let i=0;i<65;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#fff0c2',s:.5+R()*.5});
+for(let i=0;i<1400;i++){const k=(R()*10)|0;const ang=a=>-Math.PI/2+a*Math.PI/5;const r1=k%2?.42:1,r2=(k+1)%2?.42:1;const t=R();let x=Math.cos(ang(k))*r1*(1-t)+Math.cos(ang(k+1))*r2*t,y=Math.sin(ang(k))*r1*(1-t)+Math.sin(ang(k+1))*r2*t;const inner=R()<.35;if(inner){const m=R();x*=m;y*=m}star.push({x,y,ph:R()*6.28,c:R()<.48?'#ffffff':R()<.75?'#fff0c2':'#e8bd62',s:inner?.6:.8+R()*.5})}
+for(let i=0;i<85;i++)star.push({ray:1,a:R()*TAU,sp:.4+R()*.6,ph:R(),c:'#fff0c2',s:.5+R()*.5});
 for(let i=0;i<110;i++)snow.push({x:R(),y:R(),v:.018+R()*.03,s:.4+R()*.8,w:R()*6.28,rot:R()*6.28,vr:(R()-.5)*.8});
 for(let i=0;i<70;i++)dust.push({x:R(),y:R(),s:.3+R()*.6,ph:R()*6.28});
 
@@ -226,10 +226,10 @@ function frame(ms){
  cx.globalCompositeOperation='lighter';
  for(let i=0;i<34;i++){const x=W*((i*37)%101)/100,y=snowY+7+(i*17)%58;cx.globalAlpha=.12+.14*Math.sin(now*1.1+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.55,0,TAU);cx.fill()}
  cx.globalAlpha=1;
- const treeHeight=nar?1.22:1.14; // Keep the taller mobile silhouette; give the desktop star a little more headroom.
+ const treeHeight=nar?1.30:1.22; // Keep the taller mobile silhouette; give the desktop star a little more headroom.
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,treeBase-y*S*k*treeHeight-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
- const u=S/300;
+ const u=S/300*1.045;
  for(const d of dust)if(quality===2||(li++%(quality===1?2:4)===0))dot('#9fb4ff',d.x*W,d.y*H,4*d.s*u+2,.15+.12*Math.sin(now*1.3+d.ph));
  const pt=ease(P[0]);
  for(const p of trunk){if(p.y>pt*.2)continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);dot(p.c,X,Y,7*p.s*k*u+2,.45-Z*.5)}
@@ -237,7 +237,7 @@ function frame(ms){
  // Foliage is the heaviest static layer. Once the branches finish growing,
  // cache the detailed leaves in an offscreen canvas and reuse that image every frame.
  // Golden glints remain live so the tree keeps its shimmer.
- const drawLeaf=(p,animate)=>{const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=animate&&p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw)};
+ const drawLeaf=(p,animate)=>{const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=animate&&p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(6.2*p.s*k)*u+1.0,(p.e?.6:.38)*(1-Z*.9)*tw)};
  if(P[1]>=1){
   if(!foliageReady){
    const cacheCtx=foliageCache.getContext('2d');cacheCtx.clearRect(0,0,W,H);
@@ -248,7 +248,7 @@ function frame(ms){
   cx.globalAlpha=1;cx.drawImage(foliageCache,0,0,W,H);
   for(const p of leaves)if(p.c==='#ffe39a')drawLeaf(p,true);
  }else{
-  for(const p of leaves){const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(9*p.s*k)*u+1.5,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
+  for(const p of leaves){const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(6.2*p.s*k)*u+1.0,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
  }
  let lightIndex=0;
  // A continuous champagne-gold spiral sits beneath the sparkling bulbs so the garland reads clearly.
@@ -441,7 +441,7 @@ function gift([gx,gz,w,d,h,turn,col,rib,y0],q,idx){if(q<=0)return;const c=Math.c
   {a:.88,edge:'#f4f0e8',glow:'#d4ddeb',shine:.72}
  ],st=styles[idx%styles.length];
  const HB=.76,LID0=.7,LIDS=1.08;
- const P3=(u_,v,yy,sc=1)=>{const lx=(u_-.5)*w*sc,lz=(v-.5)*d*sc;return proj(gx+lx*c-lz*s_,y0+yy*h*q,gz+lx*s_+lz*c)};
+ const P3=(u_,v,yy,sc=1)=>{const giftScale=.86,lx=(u_-.5)*w*giftScale*sc,lz=(v-.5)*d*giftScale*sc;return proj(gx+lx*c-lz*s_,y0+yy*h*giftScale*q,gz+lx*s_+lz*c)};
  const FACES=[[[0,0,0],[1,0,0],[1,0,1],[0,0,1],0,.58],[[1,0,0],[1,1,0],[1,1,1],[1,0,1],0,.76],[[1,1,0],[0,1,0],[0,1,1],[1,1,1],0,.58],[[0,1,0],[0,0,0],[0,0,1],[0,1,1],0,.76]];
  const quad=pts=>{cx.beginPath();pts.forEach(r=>cx.lineTo(r[0],r[1]));cx.closePath()};
  function box(sc,ya,yb,base,light,band){
@@ -659,9 +659,9 @@ function bow(style,x,y,s,colr){
 }
  // particle star
  const ps=back(P[4]*1.5);
- if(ps>0){const [X,Y]=proj(0,1.0,0);const rr=24*u*ps;dot('#fff0c2',X,Y,34*u*ps,.24+.08*Math.sin(now*2));
+ if(ps>0){const [X,Y]=proj(0,1.0,0);const rr=25*u*ps;dot('#fff0c2',X,Y,24*u*ps,.18+.06*Math.sin(now*2));
   for(const p of star){if(p.ray){const l=((now*p.sp+p.ph)%1);const d=rr*(1.1+l*2.4);dot(p.c,X+Math.cos(p.a+ang*.3)*d,Y+Math.sin(p.a+ang*.3)*d,2.4*u*p.s,(1-l)*.58*ps);continue}
-   const tw=.6+.4*Math.sin(now*5+p.ph);dot(p.c,X+p.x*rr,Y+p.y*rr,3.1*u*p.s*(.8+.4*tw),.82*tw)}}
+   const tw=.6+.4*Math.sin(now*5+p.ph);dot(p.c,X+p.x*rr,Y+p.y*rr,1.55*u*p.s*(.8+.4*tw),.78*tw)}}
  // snow: few faint flakes
  if(P[4]>0){cx.globalCompositeOperation='source-over';const al=Math.min(1,P[4]*2);for(const f of snow){const y=((f.y+(reduce?0:now*f.v))%1.05)-.03;const x=f.x+Math.sin(now*.6+f.w)*.012;const sz=(3+4*f.s)*u+3;const sh=.5+.5*Math.sin(now*2.2+f.w*7);cx.globalCompositeOperation='lighter';dot('#cfe0ff',x*W,y*H,sz*2.4,al*.18*sh);cx.globalCompositeOperation='source-over';cx.save();cx.globalAlpha=al*(.28+.22*f.s)*(.75+.25*sh);cx.translate(x*W,y*H);cx.rotate(f.rot+now*f.vr);cx.drawImage(flake,-sz/2,-sz/2,sz,sz);cx.restore()}}
  cx.globalCompositeOperation='lighter';
