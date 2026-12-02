@@ -123,6 +123,19 @@ function surfR(y){let m=0;for(let i=0;i<TIERS;i++){const t=tierTop(i),b=tierBot(
 const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,0);
 for(let i=0;i<10500;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#eaf5ff':(h>.72?['#ffffff','#f4f9ff','#dceeff'][(R()*3)|0]:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff'][(R()*4)|0]:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
+// A second, finer layer adds density without altering the random sequence
+// used by gifts, ornaments or the other interactive stages.
+const extraLeafCount=window.matchMedia('(max-width: 600px)').matches?1800:3300;
+let leafSeed=24681357;const LR=()=> (leafSeed=leafSeed*16807%2147483647)/2147483647;
+for(let i=0;i<extraLeafCount;i++){
+ let q=LR()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}
+ const t=tierTop(tier),b=tierBot(tier),edge=LR()<.42,f=edge?.9+LR()*.1:Math.pow(LR(),.6)*.92;
+ let y=t-(t-b)*f,r=tierR(tier)*Math.pow(f,.85);
+ r*=edge?(.94+LR()*.08):(.7+.3*Math.sqrt(LR()));if(edge)y-=LR()*.014;
+ const a=LR()*TAU,h=(y-.13)/.86;
+ const palette=h>.72?['#ffffff','#f4f9ff','#dceeff']:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff']:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'];
+ leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(LR()-.5)*2.4,sy:LR()*1.4-.2,sz:(LR()-.5)*2.4,d:h*.55+LR()*.3,c:palette[(LR()*palette.length)|0],s:.34+LR()*.34,e:edge,micro:true});
+}
 const warm=['#ffffff','#d9edff','#a9d4ff','#f3f8ff'];
 for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*4.0;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
 const oc=['#ffffff','#d9edff','#a9d4ff','#f3f8ff','#8db9ed'];
