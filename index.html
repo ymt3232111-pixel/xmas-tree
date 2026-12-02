@@ -243,7 +243,7 @@ function frame(ms){
   cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill();
  }
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- const treeHeight=nar?1.30:1.22; // Keep the taller mobile silhouette; give the desktop star a little more headroom.
+ const treeHeight=nar?1.30:1.12; // Desktop: lower the star into view without moving the gift boxes into the bottom controls; mobile stays unchanged.
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,treeBase-y*S*k*treeHeight-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
  const u=S/300*1.045;
