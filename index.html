@@ -283,12 +283,28 @@ function frame(ms){
  let lightIndex=0;
  A continuous champagne-gold spiral sits beneath the sparkling bulbs so the garland reads clearly.
  if(P[2]>0){
-  cx.save();cx.globalCompositeOperation='lighter';cx.beginPath();const garlandPts=[];
-  for(const p of lights){if(p.u>P[2])break;const [X,Y,k,Z]=proj(p.x,p.y,p.z);garlandPts.push([X,Y])}
-  if(garlandPts.length>1){cx.moveTo(garlandPts[0][0],garlandPts[0][1]);for(let gi=1;gi<garlandPts.length-1;gi++){const mx=(garlandPts[gi][0]+garlandPts[gi+1][0])/2,my=(garlandPts[gi][1]+garlandPts[gi+1][1])/2;cx.quadraticCurveTo(garlandPts[gi][0],garlandPts[gi][1],mx,my)}const last=garlandPts[garlandPts.length-1];cx.lineTo(last[0],last[1])}
-  cx.strokeStyle='rgba(255,211,110,.24)';cx.lineWidth=Math.max(4.8,6.2*u);cx.shadowColor='rgba(255,190,70,.88)';cx.shadowBlur=13*u;cx.stroke();
-  cx.strokeStyle='rgba(255,211,110,.78)';cx.lineWidth=Math.max(2.2,2.8*u);cx.shadowBlur=6*u;cx.stroke();
-  cx.strokeStyle='rgba(255,250,230,.92)';cx.lineWidth=Math.max(.9,1.15*u);cx.shadowBlur=2.5*u;cx.stroke();cx.restore();
+  cx.save();cx.globalCompositeOperation='lighter';const garlandPts=[];
+  for(const p of lights){if(p.u>P[2])break;const [X,Y,k,Z]=proj(p.x,p.y,p.z);garlandPts.push([X,Y,p.u])}
+  // Keep the lower half exactly as before; gently taper only the final two
+  // upper turns so the garland narrows naturally towards the star.
+  if(garlandPts.length>1){
+   const taperAt=t=>t<=.5?1:1-.42*ease((t-.5)/.5);
+   const passes=[
+    {colour:'rgba(255,211,110,.24)',width:Math.max(4.8,6.2*u),glow:13},
+    {colour:'rgba(255,211,110,.78)',width:Math.max(2.2,2.8*u),glow:6},
+    {colour:'rgba(255,250,230,.92)',width:Math.max(.9,1.15*u),glow:2.5}
+   ];
+   for(const pass of passes){
+    cx.strokeStyle=pass.colour;cx.shadowColor='rgba(255,190,70,.88)';cx.shadowBlur=pass.glow*u;cx.lineCap='round';cx.lineJoin='round';
+    for(let gi=0;gi<garlandPts.length-1;gi+=2){
+     const a=garlandPts[gi],b=garlandPts[Math.min(gi+2,garlandPts.length-1)];
+     const midU=(a[2]+b[2])*.5;
+     cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);
+     cx.lineWidth=pass.width*taperAt(midU);cx.stroke();
+    }
+   }
+  }
+  cx.restore();
  }
  for(const p of lights){if(p.u>P[2])continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=.55+.45*Math.sin(now*3+p.ph);const head=P[2]<1&&P[2]-p.u<.02;dot(p.c,X,Y,(head?18:7)*k*u*(.8+.4*tw),(.9-Z*.72)*tw)}
  let ornamentIndex=0;
