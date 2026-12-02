@@ -121,14 +121,14 @@ const tierR=i=>.51*(1-i/TIERS)+.045; // bottom tier widest
 const tierTop=i=>.14+(i+1)*.82/TIERS+.055, tierBot=i=>.14+i*.82/TIERS-.025;
 function surfR(y){let m=0;for(let i=0;i<TIERS;i++){const t=tierTop(i),b=tierBot(i);if(y<=t&&y>=b){const f=(t-y)/(t-b);m=Math.max(m,tierR(i)*Math.pow(f,.85))}}return m}
 const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,0);
-for(let i=0;i<5600;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
+for(let i=0;i<10500;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#eaf5ff':(h>.72?['#ffffff','#f4f9ff','#dceeff'][(R()*3)|0]:h>.38?['#d9efff','#a9d4ff','#edf7ff','#c5e3ff'][(R()*4)|0]:['#83b5f5','#a9ceff','#d9eaff','#6f9fe8'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
 const warm=['#ffffff','#d9edff','#a9d4ff','#f3f8ff'];
-for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*5.4;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
+for(let i=0;i<540;i++){const u=i/539;const y=.17+u*.8;const r=(.50*(1-u)+.025)*.94;const a=u*TAU*4.0;lights.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,u,c:warm[i%4],ph:R()*6.28})}
 const oc=['#ffffff','#d9edff','#a9d4ff','#f3f8ff','#8db9ed'];
 for(let i=0;i<56;i++){const tier=(R()*TIERS)|0;const y=tierBot(tier)+.012+R()*.02;const r=tierR(tier)*.93;const a=R()*TAU;orns.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,d:R()*.6,c:oc[i%oc.length],s:1.7+R()*1.2})}
 // gifts: solid boxes, irregular sizes and turns; [x,z,w,d,h,turn,colour,ribbon,y0,delay]
-const GIFTS=[[-.33,.0,.16,.14,.12,.38,'#e8edf5','#e8bd62',0,.05],[-.26,-.16,.12,.11,.09,-.18,'#fff4dc','#e8bd62',0,.2],[-.1,-.3,.1,.09,.06,.3,'#dce5f2','#fffaf0',0,.35],[.04,-.33,.15,.1,.07,.1,'#e8bd62','#e8edf5',0,.3],[.2,-.28,.09,.1,.13,-.5,'#aebbd0','#e8bd62',0,.42],[.31,-.14,.15,.14,.16,-.42,'#dce5f2','#fffaf0',0,.12],[.38,.2,.12,.1,.1,.2,'#e8edf5','#fffaf0',0,.25],[-.18,-.05,.11,.1,.14,.55,'#fffaf0','#e8edf5',0,.5],[.12,-.12,.12,.12,.1,-.1,'#c7d2e2','#e8bd62',0,.15],[-.27,.16,.11,.12,.09,-.6,'#e8bd62','#fff4dc',0,.28],[-.02,-.42,.07,.07,.05,.8,'#e8edf5','#e8bd62',0,.55],[-.22,-.38,.12,.1,.08,.25,'#c7d2e2','#e8edf5',0,.33],[-.03,-.17,.13,.11,.11,-.3,'#aebbd0','#fffaf0',0,.18],[.12,-.46,.09,.08,.06,-.2,'#fff4dc','#fffaf0',0,.48]];
+const GIFTS=[[-.33,.0,.16,.14,.12,.38,'#e8edf5','#e8bd62',0,.05],[-.26,-.16,.12,.11,.09,-.18,'#fff4dc','#e8bd62',0,.2],[-.1,-.3,.1,.09,.06,.3,'#dce5f2','#fffaf0',0,.35],[.04,-.33,.15,.1,.07,.1,'#e8bd62','#e8edf5',0,.3],[.2,-.28,.09,.1,.13,-.5,'#aebbd0','#e8bd62',0,.42],[.31,-.14,.15,.14,.16,-.42,'#dce5f2','#fffaf0',0,.12],[-.18,-.05,.11,.1,.14,.55,'#fffaf0','#e8edf5',0,.5],[.12,-.12,.12,.12,.1,-.1,'#c7d2e2','#e8bd62',0,.15],[-.27,.16,.11,.12,.09,-.6,'#e8bd62','#fff4dc',0,.28],[-.02,-.42,.07,.07,.05,.8,'#e8edf5','#e8bd62',0,.55],[-.22,-.38,.12,.1,.08,.25,'#c7d2e2','#e8edf5',0,.33],[-.03,-.17,.13,.11,.11,-.3,'#aebbd0','#fffaf0',0,.18],[.12,-.46,.09,.08,.06,-.2,'#fff4dc','#fffaf0',0,.48]];
 // Precompute gift draw order once: their depth never changes during the animation.
 const GIFT_DRAW_ORDER=(()=>{
  const ca=Math.cos(.5),sa=Math.sin(.5),parents=new Map([[1,0],[13,6]]);
@@ -227,6 +227,22 @@ function frame(ms){
  cx.globalCompositeOperation='lighter';
  for(let i=0;i<34;i++){const x=W*((i*37)%101)/100,y=snowY+7+(i*17)%58;cx.globalAlpha=.12+.14*Math.sin(now*1.1+i);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(x,y,1+(i%3)*.55,0,TAU);cx.fill()}
  cx.globalAlpha=1;
+ // Fine frozen glitter and a soft pool of reflected light give the snowfield
+ // the luminous, powdery finish of the reference image.
+ const groundGlow=cx.createRadialGradient(cxs,snowY+H*.105,2,cxs,snowY+H*.105,W*.52);
+ groundGlow.addColorStop(0,'rgba(255,255,255,.58)');
+ groundGlow.addColorStop(.28,'rgba(213,231,255,.27)');
+ groundGlow.addColorStop(1,'rgba(160,190,235,0)');
+ cx.globalCompositeOperation='lighter';cx.fillStyle=groundGlow;cx.fillRect(0,snowY-8,W,H-snowY+8);
+ for(let i=0;i<190;i++){
+  const x=W*((i*73)%197)/196;
+  const y=snowY+5+((i*47)%Math.max(1,Math.floor(H-snowY-5)));
+  const r=.35+(i%5)*.22;
+  cx.globalAlpha=.12+.28*(.5+.5*Math.sin(now*1.3+i*2.17));
+  cx.fillStyle=i%7===0?'#d9eaff':'#ffffff';
+  cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill();
+ }
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
  const treeHeight=nar?1.30:1.22; // Keep the taller mobile silhouette; give the desktop star a little more headroom.
  const proj=(x,y,z)=>{const X=x*ca-z*sa,Z=x*sa+z*ca;const k=2.4/(2.4+Z);return [cxs+X*S*k,treeBase-y*S*k*treeHeight-Z*S*.1,k,Z]};
  const dot=(c,px,py,sz,al)=>{if(al<=0.01)return;cx.globalAlpha=Math.min(1,al);cx.drawImage(sprite(c),px-sz/2,py-sz/2,sz,sz)};
@@ -238,7 +254,7 @@ function frame(ms){
  // Foliage is the heaviest static layer. Once the branches finish growing,
  // cache the detailed leaves in an offscreen canvas and reuse that image every frame.
  // Golden glints remain live so the tree keeps its shimmer.
- const drawLeaf=(p,animate)=>{const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=animate&&p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(6.2*p.s*k)*u+1.0,(p.e?.6:.38)*(1-Z*.9)*tw)};
+ const drawLeaf=(p,animate)=>{const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=animate&&p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(4.6*p.s*k)*u+.8,(p.e?.7:.48)*(1-Z*.9)*tw)};
  if(P[1]>=1){
   if(!foliageReady){
    const cacheCtx=foliageCache.getContext('2d');cacheCtx.clearRect(0,0,W,H);
@@ -257,9 +273,9 @@ function frame(ms){
   cx.save();cx.globalCompositeOperation='lighter';cx.beginPath();const garlandPts=[];
   for(const p of lights){if(p.u>P[2])break;const [X,Y,k,Z]=proj(p.x,p.y,p.z);garlandPts.push([X,Y])}
   if(garlandPts.length>1){cx.moveTo(garlandPts[0][0],garlandPts[0][1]);for(let gi=1;gi<garlandPts.length-1;gi++){const mx=(garlandPts[gi][0]+garlandPts[gi+1][0])/2,my=(garlandPts[gi][1]+garlandPts[gi+1][1])/2;cx.quadraticCurveTo(garlandPts[gi][0],garlandPts[gi][1],mx,my)}const last=garlandPts[garlandPts.length-1];cx.lineTo(last[0],last[1])}
-  cx.strokeStyle='rgba(255,211,110,.30)';cx.lineWidth=Math.max(8,10.5*u);cx.shadowColor='rgba(255,190,70,.9)';cx.shadowBlur=18*u;cx.stroke();
-  cx.strokeStyle='rgba(255,211,110,.86)';cx.lineWidth=Math.max(3.4,4.2*u);cx.shadowBlur=8*u;cx.stroke();
-  cx.strokeStyle='rgba(255,250,230,.82)';cx.lineWidth=Math.max(1.2,1.6*u);cx.shadowBlur=3*u;cx.stroke();cx.restore();
+  cx.strokeStyle='rgba(255,211,110,.24)';cx.lineWidth=Math.max(4.8,6.2*u);cx.shadowColor='rgba(255,190,70,.88)';cx.shadowBlur=13*u;cx.stroke();
+  cx.strokeStyle='rgba(255,211,110,.78)';cx.lineWidth=Math.max(2.2,2.8*u);cx.shadowBlur=6*u;cx.stroke();
+  cx.strokeStyle='rgba(255,250,230,.92)';cx.lineWidth=Math.max(.9,1.15*u);cx.shadowBlur=2.5*u;cx.stroke();cx.restore();
  }
  for(const p of lights){if(p.u>P[2])continue;const [X,Y,k,Z]=proj(p.x,p.y,p.z);const tw=.55+.45*Math.sin(now*3+p.ph);const head=P[2]<1&&P[2]-p.u<.02;dot(p.c,X,Y,(head?18:7)*k*u*(.8+.4*tw),(.9-Z*.72)*tw)}
  let ornamentIndex=0;
