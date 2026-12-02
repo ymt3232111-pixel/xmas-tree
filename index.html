@@ -176,6 +176,7 @@ function setCameraPreview(visible){
  ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>'
  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/><path d="m3 3 18 18"/></svg>';
 }
+window.setCameraPreview=setCameraPreview;
 cameraToggle.addEventListener('click',()=>setCameraPreview(!document.body.classList.contains('camera-visible')));
 
 const soundToggle=document.getElementById('soundToggle');
@@ -726,7 +727,7 @@ startBtn.addEventListener('click',async()=>{
   startBtn.textContent='Turning on camera…';
   video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480}});
   await video.play();canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  setCameraPreview(true); // Show the preview automatically when the experience begins.
+  window.setCameraPreview(true); // Show the preview automatically when the experience begins.
   startBox.classList.add('gone');document.body.classList.remove('intro');setTimeout(()=>startBox.remove(),1000);requestAnimationFrame(loop);
  }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='Something went wrong: '+err.message+' · tap to retry'}
 });
