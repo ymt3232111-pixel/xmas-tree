@@ -281,38 +281,38 @@ function frame(ms){
   for(const p of leaves){const q=ease((P[1]-p.d*.8)/.2);if(q<=0)continue;const x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q,z=p.sz+(p.z-p.sz)*q;const [X,Y,k,Z]=proj(x,y,z);const tw=p.c==='#ffe39a'?.6+.4*Math.sin(now*4+p.x*40):1;dot(p.c,X,Y,(6.2*p.s*k)*u+1.0,(p.e?.6:.38)*(1-Z*.9)*tw*Math.min(1,q*1.4))}
  }
  let lightIndex=0;
- // A continuous champagne-gold spiral sits beneath the sparkling bulbs so the garland reads clearly.
+ // A richer, clearly golden spiral with a soft, densely sparkling fringe.
  if(P[2]>0){
   cx.save();cx.globalCompositeOperation='lighter';cx.beginPath();const garlandPts=[];
   for(const p of lights){if(p.u>P[2])break;const [X,Y,k,Z]=proj(p.x,p.y,p.z);garlandPts.push([X,Y])}
   if(garlandPts.length>1){cx.moveTo(garlandPts[0][0],garlandPts[0][1]);for(let gi=1;gi<garlandPts.length-1;gi++){const mx=(garlandPts[gi][0]+garlandPts[gi+1][0])/2,my=(garlandPts[gi][1]+garlandPts[gi+1][1])/2;cx.quadraticCurveTo(garlandPts[gi][0],garlandPts[gi][1],mx,my)}const last=garlandPts[garlandPts.length-1];cx.lineTo(last[0],last[1])}
-  // Keep only a very soft luminous core; the visible edge is built from
-  // tiny overlapping particles so the garland feels like spun frost/fur.
-  cx.strokeStyle='rgba(255,211,130,.13)';cx.lineWidth=Math.max(5.5,7.2*u);cx.shadowColor='rgba(255,205,125,.95)';cx.shadowBlur=17*u;cx.stroke();
-  cx.strokeStyle='rgba(255,235,190,.2)';cx.lineWidth=Math.max(2.2,3*u);cx.shadowBlur=9*u;cx.stroke();
+  // Warm amber body first, then a pale-gold centre: the ribbon stays plush,
+  // but reads as gold rather than white even in the narrow upper coils.
+  cx.strokeStyle='rgba(255,174,45,.38)';cx.lineWidth=Math.max(7,9.2*u);cx.shadowColor='rgba(255,174,45,1)';cx.shadowBlur=19*u;cx.stroke();
+  cx.strokeStyle='rgba(255,211,105,.58)';cx.lineWidth=Math.max(3.2,4.1*u);cx.shadowColor='rgba(255,196,75,.95)';cx.shadowBlur=12*u;cx.stroke();
+  cx.strokeStyle='rgba(255,242,195,.28)';cx.lineWidth=Math.max(1.1,1.6*u);cx.shadowBlur=5*u;cx.stroke();
   cx.restore();
-  // Fine particle fringe along both sides of the spiral. More overlap near
-  // the narrow upper tiers prevents the ribbon from reading as a hard line.
+  // Soft, irregular gold-and-ivory particles feather both edges like fine fur.
   if(garlandPts.length>2){
    cx.save();cx.globalCompositeOperation='lighter';
    for(let gi=0;gi<garlandPts.length;gi++){
     const a=garlandPts[Math.max(0,gi-1)],b=garlandPts[Math.min(garlandPts.length-1,gi+1)];
     const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
     const taper=lights[Math.min(gi,lights.length-1)].u;
-    const count=taper>.68?7:5;
+    const count=taper>.68?9:7;
     for(let j=0;j<count;j++){
      const side=j%2?1:-1,layer=Math.floor(j/2);
      const wobble=Math.sin(gi*12.9898+j*78.233)*.5+.5;
-     const along=(wobble-.5)*(1.2+u*1.5);
-     const spread=(1.1+layer*.95+wobble*1.2)*u*(taper>.68?1.22:1);
+     const along=(wobble-.5)*(1.5+u*1.8);
+     const spread=(1.2+layer*.9+wobble*1.4)*u*(taper>.68?1.12:1);
      const px=garlandPts[gi][0]+nx*side*spread+dx/len*along;
      const py=garlandPts[gi][1]+ny*side*spread+dy/len*along;
-     const gold=j%3===0,sz=(.75+wobble*1.15)*u;
-     dot(gold?'#ffe2a8':'#fffaf0',px,py,sz*2.1,.28+wobble*.22);
+     const gold=j%4!==0,sz=(.8+wobble*1.2)*u;
+     dot(gold?'#ffc34f':'#fff0c9',px,py,sz*2.25,.34+wobble*.25);
     }
     if(gi%2===0){
      const glint=.5+.5*Math.sin(now*3.2+gi*.41);
-     dot('#ffffff',garlandPts[gi][0],garlandPts[gi][1],(1.1+glint)*u,.28+.24*glint);
+     dot('#ffd879',garlandPts[gi][0],garlandPts[gi][1],(1.25+glint)*u,.36+.28*glint);
     }
    }
    cx.restore();
