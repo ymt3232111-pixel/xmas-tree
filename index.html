@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>聖誕快樂・用手勢打造聖誕樹</title>
+<title>Merry Christmas・用手勢打造聖誕樹</title>
 <meta name="description" content="對著鏡頭做出手勢，讓閃耀的聖誕樹逐步長成，並伴隨《平安夜》播放。">
-<meta property="og:title" content="聖誕快樂 🎄">
-<meta property="og:description" content="用手勢打造閃耀的聖誕樹，祝你一切順心！">
+<meta property="og:title" content="Merry Christmas 🎄">
+<meta property="og:description" content="用手勢打造閃耀的聖誕樹，Wish you all the best！">
 <meta name="theme-color" content="#060a1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,14 +137,14 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
     <p class="letter-kicker">給你的一份小小心意</p>
     <button class="letter-envelope" id="letterEnvelope" type="button" aria-label="開啟你的聖誕祝福信">
       <span class="letter-back"></span>
-      <span class="letter-paper"><small>佳節祝福</small><strong>聖誕快樂</strong></span>
+      <span class="letter-paper"><small>佳節祝福</small><strong>Merry Christmas</strong></span>
       <span class="letter-flap"></span><span class="letter-pocket"></span>
       <span class="letter-seal" aria-hidden="true">✦</span>
     </button>
     <p class="letter-hint" id="letterHint">點擊開啟你的聖誕祝福信</p>
     <section class="letter-content" id="letterContent" aria-live="polite">
       <p class="letter-kicker">一份聖誕祝福</p>
-      <h2>聖誕快樂</h2>
+      <h2>Merry Christmas</h2>
       <p class="letter-greeting">願這個冬天帶給你溫暖、平安，還有值得珍藏的小小奇蹟。願新的一年，讓你的期待逐漸發光。</p>
       <div class="letter-divider"></div>
       <h3>遊戲方式</h3>
@@ -164,9 +164,9 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 <div class="wish-card-backdrop" id="wishCardBackdrop" hidden><section class="wish-card" role="dialog" aria-modal="true" aria-labelledby="wishCardTitle" aria-describedby="wishCardMessage"><button class="wish-card-close" id="wishCardClose" type="button" aria-label="關閉聖誕祝福卡片">×</button><div class="wish-card-inner"><span class="wish-card-spark" aria-hidden="true">✦</span><p class="wish-card-kicker" id="wishCardTitle">一份聖誕祝福</p><p class="wish-card-message" id="wishCardMessage"></p><div class="wish-card-signoff">❄ &nbsp; ✧ &nbsp; ❄<br><span>Vivi</span></div></div></section></div>
 <canvas id="c" aria-label="粒子聖誕樹"></canvas>
 <div class="top">
-  <h1>聖誕快樂</h1>
+  <h1>Merry Christmas</h1>
   <div class="ampersand" aria-hidden="true">&amp;</div>
-  <div class="wish">祝你一切順心</div>
+  <div class="wish">Wish you all the best</div>
   <p id="hint">下一步：握拳 ✊，長出樹幹</p>
 </div>
 <div class="cam"><video id="cam" autoplay playsinline muted></video><canvas id="hand"></canvas></div>
@@ -179,7 +179,7 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>
 </button>
 <div class="start" id="startBox">
-  <div class="big">聖誕快樂</div>
+  <div class="big">Merry Christmas</div>
   <div class="sub">用雙手打造聖誕樹。在鏡頭前做出不同手勢，看著聖誕樹逐步長大。</div>
   <div class="guide">
     <div><b>✊</b>樹幹</div><div><b>🖐</b>樹枝</div><div><b>☝️</b>燈飾</div><div><b>✌️</b>裝飾球</div><div><b>👋</b>星星與飄雪</div>
@@ -807,7 +807,7 @@ function bow(style,x,y,s,colr){
   dot(BURST_C[B.i],X,Y,180*u*(.4+e),.5*(1-l));
   for(const q of burstP){const d=e*q.v*95*u;dot(q.s>1?'#ffffff':BURST_C[B.i],X+Math.cos(q.a)*d,Y+Math.sin(q.a)*d*.8,7*u*q.s,(1-l)*.9)}}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event('xmas:tree-complete'));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'聖誕樹正在長大…':'下一步：'+NEXT_HINT[nx]));
+ const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event('xmas:tree-complete'));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'正在完成這個步驟…':'下一步：'+NEXT_HINT[nx]));
  const cur=P.findIndex(v=>v<1);STAGES.forEach((s,i)=>{const b=document.getElementById('st'+i);b.classList.toggle('on',(cur<0?i===5:i===cur&&P[i]>0));b.classList.toggle('done',P[i]>=1&&!(cur<0&&i===5))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
