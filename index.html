@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Christmas · Build a tree with your hands</title>
-<meta name="description" content="Make hand gestures in front of your camera to grow a sparkling Christmas tree, with Silent Night playing.">
-<meta property="og:title" content="Happy Christmas 🎄">
-<meta property="og:description" content="Build a sparkling Christmas tree with your hands. Wish you all the best!">
+<title>聖誕快樂・用手勢打造聖誕樹</title>
+<meta name="description" content="對著鏡頭做出手勢，讓閃耀的聖誕樹逐步長成，並伴隨《平安夜》播放。">
+<meta property="og:title" content="聖誕快樂 🎄">
+<meta property="og:description" content="用手勢打造閃耀的聖誕樹，祝你一切順心！">
 <meta name="theme-color" content="#060a1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,38 +71,126 @@ body.intro .top,body.intro .cam,body.intro #seen,body.intro .bar{opacity:0}
 #hint{transition:opacity .25s ease}
 .start button{font:600 20px Quicksand,sans-serif;padding:14px 30px;border-radius:999px;border:1px solid var(--gold);background:rgba(255,207,107,.18);color:#fff;cursor:pointer}
 @media(max-width:600px){#hint{max-width:calc(100vw - 140px)!important}h1{font-size:44px}.wish{font-size:24px}.cam{width:96px;top:calc(env(safe-area-inset-top,0px) + 172px)}#seen{width:96px;top:calc(env(safe-area-inset-top,0px) + 246px)}#hint{font-size:17px!important}}
+
+/* V19 public edition: an unsigned Christmas letter opens before the original experience. */
+.letter-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(31,42,91,.72),rgba(3,6,25,.98));transition:opacity .9s ease,visibility .9s ease}
+.letter-intro::before,.letter-intro::after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4d4;box-shadow:0 0 12px 3px rgba(255,230,168,.55);animation:letterTwinkle 3s ease-in-out infinite alternate}
+.letter-intro::before{top:18%;left:19%}.letter-intro::after{right:17%;bottom:21%;animation-delay:1.2s}
+@keyframes letterTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+.letter-wrap{width:min(390px,88vw);text-align:center;transform:translateY(8px);transition:transform .8s ease}
+.letter-kicker{margin:0 0 25px;color:#e8d7b2;font:500 11px/1.4 Quicksand,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.letter-envelope{position:relative;width:100%;aspect-ratio:1.62/1;margin:auto;border:1px solid rgba(242,205,130,.75);border-radius:5px;background:linear-gradient(145deg,#9d2638,#671526 68%,#4b1020);box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.18);cursor:pointer;perspective:900px;outline:none}
+.letter-envelope:focus-visible{outline:2px solid #ffe6a8;outline-offset:7px}
+.letter-envelope::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,224,169,.28);pointer-events:none}
+.letter-back{position:absolute;inset:0;background:linear-gradient(145deg,#8b2032,#5a1223);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.letter-flap{position:absolute;inset:0 0 auto;height:58%;z-index:3;background:linear-gradient(155deg,#b43b4b,#7d1b2e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.letter-pocket{position:absolute;inset:0;z-index:2;background:linear-gradient(145deg,#a52e40,#6b1527);clip-path:polygon(0 100%,0 0,50% 57%,100% 0,100% 100%)}
+.letter-paper{position:absolute;z-index:1;left:8%;right:8%;top:9%;height:78%;display:grid;align-content:center;gap:8px;padding:18px 12px;background:linear-gradient(145deg,#fff8e9,#ead9bd);color:#7d1b2e;box-shadow:0 2px 12px #26071155;transition:transform .9s .15s ease}
+.letter-paper small{font:600 9px Quicksand,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a27b50}
+.letter-paper strong{font:400 clamp(27px,7vw,39px)/1.1 'Great Vibes',cursive}
+.letter-seal{position:absolute;z-index:4;left:50%;top:58%;width:52px;height:52px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #f7d98f;background:radial-gradient(circle at 35% 28%,#e8bd72,#9d642f 70%);color:#fff1ce;font:22px Georgia,serif;box-shadow:0 3px 12px #25091288;transition:opacity .35s,transform .5s}
+.letter-hint{margin:22px 0 0;color:#e9dfcc;font:500 13px Quicksand,sans-serif;letter-spacing:.06em;opacity:.82}
+.letter-intro.opening .letter-flap{transform:rotateX(180deg)}
+.letter-intro.opening .letter-paper{transform:translateY(-52%)}
+.letter-intro.opening .letter-seal{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+.letter-intro.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.letter-envelope{transition:opacity .55s ease,transform .65s ease}
+.letter-intro.opening .letter-envelope{opacity:0;transform:translateY(-34px) scale(.92);pointer-events:none}
+.letter-hint{transition:opacity .3s ease}
+.letter-intro.opening .letter-hint{opacity:0}
+.letter-intro.show-letter .letter-wrap{width:min(560px,92vw)}
+.letter-intro.show-letter .letter-envelope,.letter-intro.show-letter .letter-hint{display:none}
+.letter-content{display:none;width:100%;max-height:min(84vh,820px);overflow:auto;margin:0 auto;padding:clamp(22px,4vw,38px);border:1px solid rgba(242,205,130,.72);border-radius:10px;background:linear-gradient(145deg,#fff9ed,#eadcc4);color:#492331;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(22px) scale(.97)}
+.letter-intro.show-letter .letter-content{display:block;animation:letterCardIn .75s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes letterCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-content .letter-kicker{margin:0 0 8px;color:#9a744d;font-size:10px}
+.letter-content h2{margin:0;color:#8b2639;font:400 clamp(42px,8vw,62px)/1.05 'Great Vibes',cursive}
+.letter-greeting{max-width:34em;margin:14px auto 18px;font:600 16px/1.8 'Quicksand',sans-serif;color:#634b42}
+.letter-divider{width:64px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,#b58a55,transparent)}
+.letter-content h3{margin:0 0 6px;color:#8b2639;font:700 17px 'Quicksand','Noto Sans TC',sans-serif}
+.letter-lead{margin:0 0 13px;font:600 13px/1.7 'Quicksand',sans-serif;color:#70594c}
+.letter-guide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.letter-guide div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;border:1px solid rgba(139,38,57,.16);border-radius:8px;background:rgba(255,255,255,.48)}
+.letter-guide b{font-size:27px;line-height:1.2}
+.letter-guide span{font:700 12px/1.5 'Quicksand',sans-serif;color:#60483e}
+.letter-start{margin-top:12px;padding:12px 24px;border:1px solid #9b6c3b;border-radius:999px;background:linear-gradient(135deg,#a82d43,#6f172a);color:#fff6e7;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(105,25,42,.2)}
+.letter-start span{padding-left:8px;color:#ffe6a8}
+.letter-foot{margin:11px 0 0}
+#startBox{display:none}
+@media(max-width:600px){
+ .letter-wrap{width:min(340px,92vw)}.letter-kicker{margin-bottom:17px}
+ .letter-content{max-height:88vh;padding:22px 16px}
+ .letter-greeting{font-size:13px;line-height:1.8;margin:10px auto 13px}
+ .letter-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .letter-guide div{flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 10px}
+ .letter-guide b{width:34px;flex:0 0 34px;font-size:25px}
+ .letter-guide span{font-size:11px}
+}
+
+.wish-card-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(3,6,25,.72);backdrop-filter:blur(8px);opacity:0;transition:opacity .45s ease}.wish-card-backdrop[hidden]{display:none}.wish-card-backdrop.visible{opacity:1}.wish-card{position:relative;width:min(450px,92vw);max-height:88vh;overflow:auto;padding:10px;border:1px solid rgba(242,205,130,.8);border-radius:15px;background:linear-gradient(145deg,#fff8e9,#e8d8ba);color:#492331;box-shadow:0 30px 100px rgba(0,0,0,.62),0 0 38px rgba(255,207,107,.13);transform:translateY(18px) scale(.97);transition:transform .5s cubic-bezier(.2,.75,.2,1)}.wish-card-backdrop.visible .wish-card{transform:translateY(0) scale(1)}.wish-card-inner{position:relative;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 28px 24px;border:1px solid rgba(157,100,47,.35);border-radius:9px;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.82),transparent 58%),linear-gradient(150deg,#fffaf0,#f0e3cb);text-align:center;overflow:hidden}.wish-card-inner:before,.wish-card-inner:after{content:"✦";position:absolute;color:rgba(157,100,47,.32);font-size:20px}.wish-card-inner:before{top:18px;left:20px}.wish-card-inner:after{right:20px;bottom:18px}.wish-card-close{position:absolute;z-index:2;top:18px;right:18px;width:38px;height:38px;border:1px solid rgba(139,38,57,.22);border-radius:50%;background:rgba(255,255,255,.7);color:#7d1b2e;font:26px/1 Georgia,serif;cursor:pointer}.wish-card-close:focus-visible{outline:3px solid #b58a55;outline-offset:3px}.wish-card-spark{color:#b58a55;font:25px Georgia,serif;text-shadow:0 0 14px rgba(232,189,98,.5)}.wish-card-kicker{margin:9px 0 18px;color:#9a744d;font:600 10px/1.5 Quicksand,sans-serif;letter-spacing:.28em;text-transform:uppercase}.wish-card-message{min-height:96px;display:grid;place-items:center;margin:0;color:#634b42;font:600 clamp(16px,4vw,19px)/1.8 Quicksand,sans-serif}.wish-card-signoff{margin:14px 0 0;color:#b58a55;font-size:14px;letter-spacing:.18em}.wish-card-signoff span{display:block;margin-top:7px;color:#8b2639;font:400 30px/1 Great Vibes,cursive;letter-spacing:0}@media(max-width:600px){.wish-card-backdrop{padding:14px}.wish-card{width:min(420px,96vw);padding:7px}.wish-card-inner{min-height:310px;padding:42px 20px 22px}.wish-card-close{top:12px;right:12px}.wish-card-message{font-size:15px}}
 </style>
 </head>
 <body class="intro">
-<canvas id="c" aria-label="Particle Christmas tree"></canvas>
+
+<div class="letter-intro" id="letterIntro">
+  <div class="letter-wrap">
+    <p class="letter-kicker">給你的一份小小心意</p>
+    <button class="letter-envelope" id="letterEnvelope" type="button" aria-label="開啟你的聖誕祝福信">
+      <span class="letter-back"></span>
+      <span class="letter-paper"><small>佳節祝福</small><strong>聖誕快樂</strong></span>
+      <span class="letter-flap"></span><span class="letter-pocket"></span>
+      <span class="letter-seal" aria-hidden="true">✦</span>
+    </button>
+    <p class="letter-hint" id="letterHint">點擊開啟你的聖誕祝福信</p>
+    <section class="letter-content" id="letterContent" aria-live="polite">
+      <p class="letter-kicker">一份聖誕祝福</p>
+      <h2>聖誕快樂</h2>
+      <p class="letter-greeting">願這個冬天帶給你溫暖、平安，還有值得珍藏的小小奇蹟。願新的一年，讓你的期待逐漸發光。</p>
+      <div class="letter-divider"></div>
+      <h3>遊戲方式</h3>
+      
+      <div class="letter-guide">
+        <div><b>✊</b><span>樹幹</span></div>
+        <div><b>🖐</b><span>樹枝</span></div>
+        <div><b>☝️</b><span>燈飾</span></div>
+        <div><b>✌️</b><span>裝飾球</span></div>
+        <div><b>👋</b><span>星星與飄雪</span></div>
+      </div>
+      <button class="letter-start" id="letterStart" type="button">開始・開啟鏡頭 <span>✦</span></button>
+    </section>
+  </div>
+</div>
+
+<div class="wish-card-backdrop" id="wishCardBackdrop" hidden><section class="wish-card" role="dialog" aria-modal="true" aria-labelledby="wishCardTitle" aria-describedby="wishCardMessage"><button class="wish-card-close" id="wishCardClose" type="button" aria-label="關閉聖誕祝福卡片">×</button><div class="wish-card-inner"><span class="wish-card-spark" aria-hidden="true">✦</span><p class="wish-card-kicker" id="wishCardTitle">一份聖誕祝福</p><p class="wish-card-message" id="wishCardMessage"></p><div class="wish-card-signoff">❄ &nbsp; ✧ &nbsp; ❄<br><span>Vivi</span></div></div></section></div>
+<canvas id="c" aria-label="粒子聖誕樹"></canvas>
 <div class="top">
-  <h1>Happy Christmas</h1>
+  <h1>聖誕快樂</h1>
   <div class="ampersand" aria-hidden="true">&amp;</div>
-  <div class="wish">Wish you all the best</div>
-  <p id="hint">Next: make a fist ✊ to grow the trunk</p>
+  <div class="wish">祝你一切順心</div>
+  <p id="hint">下一步：握拳 ✊，長出樹幹</p>
 </div>
 <div class="cam"><video id="cam" autoplay playsinline muted></video><canvas id="hand"></canvas></div>
 <div id="seen"></div>
 <nav class="bar" id="bar"></nav>
-<button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound" aria-pressed="false">
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="關閉音效" aria-pressed="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
 </button>
-<button class="camera-toggle" id="cameraToggle" type="button" aria-label="Show camera preview" aria-pressed="false">
+<button class="camera-toggle" id="cameraToggle" type="button" aria-label="顯示鏡頭預覽" aria-pressed="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>
 </button>
 <div class="start" id="startBox">
-  <div class="big">Happy Christmas</div>
-  <div class="sub">Build a Christmas tree with your hands. Make each gesture in front of the camera and watch the tree grow.</div>
+  <div class="big">聖誕快樂</div>
+  <div class="sub">用雙手打造聖誕樹。在鏡頭前做出不同手勢，看著聖誕樹逐步長大。</div>
   <div class="guide">
-    <div><b>✊</b>Trunk</div><div><b>🖐</b>Branches</div><div><b>☝️</b>Lights</div><div><b>✌️</b>Ornaments</div><div><b>👋</b>Star &amp; snow</div>
+    <div><b>✊</b>樹幹</div><div><b>🖐</b>樹枝</div><div><b>☝️</b>燈飾</div><div><b>✌️</b>裝飾球</div><div><b>👋</b>星星與飄雪</div>
   </div>
-  <button id="startBtn">Start · turn on camera</button>
-  <small>Turn your sound on for Silent Night 🎵 Your camera stays on your device and nothing is recorded.</small>
+  <button id="startBtn">開始・開啟鏡頭</button>
+  <small>開啟音效，聆聽《平安夜》🎵 鏡頭畫面只會留在你的裝置上，不會錄製或上傳。</small>
 </div>
 <script>
 {
 const cv=document.getElementById('c');let cx=cv.getContext('2d');const mainCx=cx;
-const STAGES=[['✊','Trunk'],['🖐','Branches'],['☝️','Lights'],['✌️','Ornaments'],['👋','Star & snow']];
+const STAGES=[['✊','樹幹'],['🖐','樹枝'],['☝️','燈飾'],['✌️','裝飾球'],['👋','星星與飄雪']];
 const DUR=[2.6,3.8,3.4,3.2,4],HOLD=7;
 let seed=7;const R=()=>(seed=seed*16807%2147483647)/2147483647;
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
@@ -165,15 +253,16 @@ for(let i=0;i<110;i++)snow.push({x:R(),y:R(),v:.018+R()*.03,s:.4+R()*.8,w:R()*6.
 for(let i=0;i<70;i++)dust.push({x:R(),y:R(),s:.3+R()*.6,ph:R()*6.28});
 
 const bar=document.getElementById('bar');
-bar.innerHTML=STAGES.map((s,i)=>`<button class="chip" id="st${i}" data-i="${i}"><span class="g">${s[0]}</span>${s[1]}</button>`).join('')+`<button class="chip play" id="play">Again</button>`;
+bar.innerHTML=STAGES.map((s,i)=>`<button class="chip" id="st${i}" data-i="${i}"><span class="g">${s[0]}</span>${s[1]}</button>`).join('')+`<button class="chip play" id="play">重新開始</button>`;
 // ===== 手勢控制：每一段要等上一段長完，才能觸發下一段 =====
 const started=[null,null,null,null,null];          // 每一段開始的時間
-const NEXT_HINT=['make a fist ✊ to grow the trunk','open your hand 🖐 to grow the branches','point one finger up ☝️ to wrap the lights','make a peace sign ✌️ to hang ornaments & gifts','wave your open hand 👋 to light the star & let it snow'];
+let wasFinished=false;
+const NEXT_HINT=['握拳 ✊，長出樹幹','張開手掌 🖐，長出樹枝','伸出食指 ☝️，掛上燈飾','比出✌️手勢，掛上裝飾球與禮物','張開手揮一揮 👋，點亮星星、降下飄雪'];
 const hint=document.getElementById('hint');
 function trigger(i){const now=performance.now()/1000;if(started[i]!==null)return;
  if(i>0&&(started[i-1]===null||now-started[i-1]<DUR[i-1]))return;   // 上一段還沒長完
  started[i]=now;bursts.push({t:now,i});if(i===4)window.xmasMusic?.swell()}
-function resetTree(){started.fill(null);bursts.length=0;document.body.classList.remove('celebration')}
+function resetTree(){started.fill(null);bursts.length=0;wasFinished=false;document.body.classList.remove('celebration');window.dispatchEvent(new Event('xmas:tree-reset'))}
 const bursts=[];   // 每段開始時的閃光爆發
 const BURST_Y=[.08,.5,.55,.35,1.0],BURST_C=['#fff0c2','#e7edf7','#ffe6a8','#dce5f2','#fff8df'];
 const burstP=[...Array(46)].map(()=>({a:R()*TAU,v:.5+R()*.8,s:.6+R()*.8}));
@@ -184,7 +273,7 @@ const cameraToggle=document.getElementById('cameraToggle');
 function setCameraPreview(visible){
  document.body.classList.toggle('camera-visible',visible);
  cameraToggle.setAttribute('aria-pressed',String(visible));
- cameraToggle.setAttribute('aria-label',visible?'Hide camera preview':'Show camera preview');
+ cameraToggle.setAttribute('aria-label',visible?'隱藏鏡頭預覽':'顯示鏡頭預覽');
  cameraToggle.innerHTML=visible
  ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>'
  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/><path d="m3 3 18 18"/></svg>';
@@ -193,7 +282,7 @@ window.setCameraPreview=setCameraPreview;
 cameraToggle.addEventListener('click',()=>setCameraPreview(!document.body.classList.contains('camera-visible')));
 
 const soundToggle=document.getElementById('soundToggle');
-soundToggle.addEventListener('click',()=>{const enabled=window.xmasMusic?.toggle();soundToggle.setAttribute('aria-label',enabled?'Mute sound':'Turn sound on');soundToggle.setAttribute('aria-pressed',String(!enabled));soundToggle.innerHTML=enabled?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>`;});
+soundToggle.addEventListener('click',()=>{const enabled=window.xmasMusic?.toggle();soundToggle.setAttribute('aria-label',enabled?'關閉音效':'開啟音效');soundToggle.setAttribute('aria-pressed',String(!enabled));soundToggle.innerHTML=enabled?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>`;});
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='5')trigger(+e.key-1);if(e.key==='r')resetTree()});   // 鍵盤 1~5 也能測試
 let hintNow='',hintTo=null;
 function setHint(t){if(t===hintNow)return;hintNow=t;clearTimeout(hintTo);hint.style.opacity=0;hintTo=setTimeout(()=>{hint.textContent=t;hint.style.opacity=1},250)}
@@ -718,13 +807,13 @@ function bow(style,x,y,s,colr){
   dot(BURST_C[B.i],X,Y,180*u*(.4+e),.5*(1-l));
   for(const q of burstP){const d=e*q.v*95*u;dot(q.s>1?'#ffffff':BURST_C[B.i],X+Math.cos(q.a)*d,Y+Math.sin(q.a)*d*.8,7*u*q.s,(1-l)*.9)}}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
- const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'Growing…':'Next: '+NEXT_HINT[nx]));
+ const nx=started.findIndex(s=>s===null);const finished=nx<0&&P[4]>=1;if(finished&&!wasFinished)window.dispatchEvent(new Event('xmas:tree-complete'));wasFinished=finished;document.body.classList.toggle('celebration',finished);setHint(nx<0?'':(nx>0&&P[nx-1]<1?'聖誕樹正在長大…':'Next: '+NEXT_HINT[nx]));
  const cur=P.findIndex(v=>v<1);STAGES.forEach((s,i)=>{const b=document.getElementById('st'+i);b.classList.toggle('on',(cur<0?i===5:i===cur&&P[i]>0));b.classList.toggle('done',P[i]>=1&&!(cur<0&&i===5))});
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
 </script>
-<iframe id="music" title="WHAM! Last Christmas music player" width="200" height="200" allow="autoplay; encrypted-media" style="position:fixed;left:-220px;top:0;border:0;opacity:0;pointer-events:none" src="https://www.youtube.com/embed/E8gmARGvPlI?autoplay=0&controls=0&loop=1&playlist=E8gmARGvPlI&enablejsapi=1&origin=https%3A%2F%2Fymt3232111-pixel.github.io"></iframe>
+<iframe id="music" title="平安夜音樂播放器" width="200" height="200" allow="autoplay; encrypted-media" style="position:fixed;left:-220px;top:0;border:0;opacity:0;pointer-events:none" src="https://www.youtube.com/embed/E8gmARGvPlI?autoplay=0&controls=0&loop=1&playlist=E8gmARGvPlI&enablejsapi=1&origin=https%3A%2F%2Fymt3232111-pixel.github.io"></iframe>
 <script>
 // ===== WHAM! - Last Christmas: player is ready before the user presses Start =====
 {
@@ -746,7 +835,7 @@ document.getElementById('startBtn').addEventListener('click',()=>window.xmasMusi
 import { GestureRecognizer, FilesetResolver, DrawingUtils } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 const video=document.getElementById('cam'),canvas=document.getElementById('hand'),ctx=canvas.getContext('2d');
 const seen=document.getElementById('seen'),startBox=document.getElementById('startBox'),startBtn=document.getElementById('startBtn');
-const ZH={Closed_Fist:'✊ Fist',Open_Palm:'🖐 Open hand',Pointing_Up:'☝️ One finger',Victory:'✌️ Peace',Wave:'👋 Wave'};
+const ZH={Closed_Fist:'✊ 握拳',Open_Palm:'🖐 張開手掌',Pointing_Up:'☝️ 伸出食指',Victory:'✌️ 比出勝利手勢',Wave:'👋 揮手'};
 let recognizer,lastTime=-1,lastInfer=0;
 
 // 揮手判斷（第一步修正後的版本）
@@ -765,17 +854,17 @@ startBtn.addEventListener('click',async()=>{
  startBtn.disabled=true;
  window.xmasMusic?.start();   // 瀏覽器規定：聲音要在使用者按下按鈕後才能播放
  try{
-  startBtn.textContent='Loading hand tracking…';
+  startBtn.textContent='正在載入手勢辨識…';
   const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
   const opts=d=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",delegate:d},runningMode:"VIDEO",numHands:1});
   try{recognizer=await GestureRecognizer.createFromOptions(vision,opts("GPU"))}catch(e){recognizer=await GestureRecognizer.createFromOptions(vision,opts("CPU"))}
-  startBtn.textContent='Turning on camera…';
+  startBtn.textContent='正在開啟鏡頭…';
   video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480}});
   await video.play();canvas.width=video.videoWidth;canvas.height=video.videoHeight;
   document.body.classList.add('camera-visible');
   document.getElementById('cameraToggle')?.setAttribute('aria-pressed','true'); // Show preview without crossing script scopes.
   startBox.classList.add('gone');document.body.classList.remove('intro');setTimeout(()=>startBox.remove(),1000);requestAnimationFrame(loop);
- }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='Something went wrong: '+err.message+' · tap to retry'}
+ }catch(err){console.error(err);startBtn.disabled=false;startBtn.textContent='發生錯誤：'+err.message+'・點擊重試'}
 });
 
 const handDrawing=new DrawingUtils(ctx);
@@ -787,8 +876,56 @@ function loop(){const now=performance.now();
    seen.textContent=ZH[name]||'';
    const ok=name==='Wave'?name:steady(name,now);
    if(ok&&window.treeGesture)window.treeGesture(ok);
-  }else{trail.length=0;holdName=null;seen.textContent='No hand in view'}}
+  }else{trail.length=0;holdName=null;seen.textContent='鏡頭中沒有偵測到手部'}}
  requestAnimationFrame(loop)}
+</script>
+
+<script>
+/* Public edition: no recipient name or personal signature is embedded. */
+(()=>{
+ const intro=document.getElementById('letterIntro');
+ const envelope=document.getElementById('letterEnvelope');
+ const hint=document.getElementById('letterHint');
+ const content=document.getElementById('letterContent');
+ const enter=document.getElementById('letterStart');
+ const startBtn=document.getElementById('startBtn');
+ if(!intro||!envelope||!content||!enter)return;
+ let opened=false,entered=false;
+ envelope.addEventListener('click',()=>{
+  if(opened)return;opened=true;
+  intro.classList.add('opening');
+  if(hint)hint.textContent='你的聖誕祝福正等著你…';
+  window.setTimeout(()=>{
+   intro.classList.add('show-letter');
+   if(hint)hint.setAttribute('aria-hidden','true');
+  },850);
+ });
+ enter.addEventListener('click',()=>{
+  if(entered)return;entered=true;
+  intro.classList.add('dismissed');
+  window.setTimeout(()=>{
+   intro.remove();
+   // Reuse the original camera/gesture startup so the tree experience remains unchanged.
+   startBtn?.click();
+  },650);
+ });
+})();
+</script>
+
+<script>
+(()=>{
+ const backdrop=document.getElementById('wishCardBackdrop');
+ const message=document.getElementById('wishCardMessage');
+ const closeButton=document.getElementById('wishCardClose');
+ const wishes=['祝你度過平安溫馨的聖誕節，迎接美好的新年。','願你的聖誕節溫暖明亮，充滿歡笑與喜悅。','在這個聖誕節，送上溫暖的祝福。','祝你有個美好的聖誕節，一切順心。','願佳節平安喜樂，閃耀明亮。'];
+ let showTimer=0,hideTimer=0;
+ const closeCard=()=>{if(!backdrop||backdrop.hidden)return;backdrop.classList.remove('visible');window.clearTimeout(hideTimer);hideTimer=window.setTimeout(()=>{backdrop.hidden=true},450)};
+ window.addEventListener('xmas:tree-complete',()=>{window.clearTimeout(showTimer);showTimer=window.setTimeout(()=>{if(!backdrop||!document.body.classList.contains('celebration'))return;if(message)message.textContent=wishes[Math.floor(Math.random()*wishes.length)];backdrop.hidden=false;requestAnimationFrame(()=>backdrop.classList.add('visible'));closeButton?.focus()},1500)});
+ window.addEventListener('xmas:tree-reset',()=>{window.clearTimeout(showTimer);window.clearTimeout(hideTimer);if(backdrop){backdrop.classList.remove('visible');backdrop.hidden=true}});
+ closeButton?.addEventListener('click',closeCard);
+ backdrop?.addEventListener('click',event=>{if(event.target===backdrop)closeCard()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&backdrop&&!backdrop.hidden)closeCard()});
+})();
 </script>
 </body>
 </html>
