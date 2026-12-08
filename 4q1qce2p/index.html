@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Christmas · Build a tree with your hands</title>
+<title>Merry Christmas · Build a tree with your hands</title>
 <meta name="description" content="Make hand gestures in front of your camera to grow a sparkling Christmas tree, with Silent Night playing.">
-<meta property="og:title" content="Happy Christmas 🎄">
+<meta property="og:title" content="Merry Christmas 🎄">
 <meta property="og:description" content="Build a sparkling Christmas tree with your hands. Wish you all the best!">
 <meta name="theme-color" content="#060a1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -169,7 +169,7 @@ window.XMAS_PERSONALIZATION = Object.freeze({"recipientName": "Ian", "greeting":
     <p class="letter-kicker">A little something for you</p>
     <button class="letter-envelope" id="letterEnvelope" type="button" aria-label="Open your Christmas letter">
       <span class="letter-back"></span>
-      <span class="letter-paper"><small>Season's greetings</small><strong>Happy Christmas</strong></span>
+      <span class="letter-paper"><small>Season's greetings</small><strong>Merry Christmas</strong></span>
       <span class="letter-flap"></span><span class="letter-pocket"></span>
       <span class="letter-seal" aria-hidden="true">✦</span>
       <span class="letter-recipient" id="letterRecipient">To Ian</span>
@@ -177,7 +177,7 @@ window.XMAS_PERSONALIZATION = Object.freeze({"recipientName": "Ian", "greeting":
     <p class="letter-hint" id="letterHint">Tap to open your Christmas letter</p>
     <section class="letter-content" id="letterContent" aria-live="polite">
       <p class="letter-kicker">A little Christmas wish</p>
-      <h2>Happy Christmas</h2>
+      <h2>Merry Christmas</h2>
       <p class="letter-greeting">May this winter bring you warmth, peace, and little miracles to treasure. May the new year bring all your hopes slowly to light.</p>
       <div class="letter-divider"></div>
       <h3>How to Play</h3>
@@ -215,7 +215,7 @@ window.XMAS_PERSONALIZATION = Object.freeze({"recipientName": "Ian", "greeting":
 
 <canvas id="c" aria-label="Particle Christmas tree"></canvas>
 <div class="top">
-  <h1>Happy Christmas</h1>
+  <h1>Merry Christmas</h1>
   <div class="ampersand" aria-hidden="true">&amp;</div>
   <div class="wish">Wish you all the best</div>
   <p id="hint">Next: make a fist ✊ to grow the trunk</p>
@@ -230,7 +230,7 @@ window.XMAS_PERSONALIZATION = Object.freeze({"recipientName": "Ian", "greeting":
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><circle cx="12" cy="12" r="3"/><path d="m16 5 2-2 3 3-2 2"/></svg>
 </button>
 <div class="start" id="startBox">
-  <div class="big">Happy Christmas</div>
+  <div class="big">Merry Christmas</div>
   <div class="sub">Build a Christmas tree with your hands. Make each gesture in front of the camera and watch the tree grow.</div>
   <div class="guide">
     <div><b>✊</b>Trunk</div><div><b>🖐</b>Branches</div><div><b>☝️</b>Lights</div><div><b>✌️</b>Ornaments</div><div><b>👋</b>Star &amp; snow</div>
@@ -255,13 +255,13 @@ const flake=(()=>{const s=document.createElement('canvas');s.width=s.height=48;c
 const trunk=[],leaves=[],lights=[],orns=[],gifts=[],star=[],snow=[],dust=[];
 for(let i=0;i<420;i++){const y=R()*.2,a=R()*TAU,r=(.072-y*.12)*Math.sqrt(R());trunk.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,c:R()<.75?'#b8743a':'#ffcf8a',s:.6+R()*.6})}
 // tiered branches: 7 stacked skirts, each flaring out with a drooping edge
-const TIERS=11,greens=['#0e512e','#176b3a','#238347','#2b8c4c','#3b9955'];
+const TIERS=11,greens=['#7d8591','#979fa9','#b7bec8','#d3d8de','#e9edf2'];
 const tierR=i=>.51*(1-i/TIERS)+.045; // bottom tier widest
 const tierTop=i=>.14+(i+1)*.82/TIERS+.055, tierBot=i=>.14+i*.82/TIERS-.025;
 function surfR(y){let m=0;for(let i=0;i<TIERS;i++){const t=tierTop(i),b=tierBot(i);if(y<=t&&y>=b){const f=(t-y)/(t-b);m=Math.max(m,tierR(i)*Math.pow(f,.85))}}return m}
 const tw8=[...Array(TIERS)].map((_,i)=>tierR(i)**1.6),twS=tw8.reduce((a,b)=>a+b,0);
 for(let i=0;i<10500;i++){let q=R()*twS,tier=0;while(q>tw8[tier]&&tier<TIERS-1){q-=tw8[tier];tier++}const t=tierTop(tier),b=tierBot(tier);const edge=R()<.42;const f=edge?.9+R()*.1:Math.pow(R(),.6)*.92;let y=t-(t-b)*f;let r=tierR(tier)*Math.pow(f,.85);r*=edge?(.94+R()*.08):(.7+.3*Math.sqrt(R()));if(edge)y-=R()*.014;const a=R()*TAU;const gl=R()<.04;const h=(y-.13)/.86;
- leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#f2cf63':(h>.72?['#2c8d4c','#38a858','#64bb74'][(R()*3)|0]:h>.38?['#1c783f','#238548','#2b914f','#37a05a'][(R()*4)|0]:['#0d512e','#135f36','#176b3c','#1c7542'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
+ leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(R()-.5)*2.4,sy:R()*1.4-.2,sz:(R()-.5)*2.4,d:h*.55+R()*.3,c:gl?'#ffffff':(h>.72?['#e9edf2','#f3f5f8','#ffffff'][(R()*3)|0]:h>.38?['#b7bec8','#c5cbd3','#d3d8de','#dfe3e8'][(R()*4)|0]:['#7d8591','#8a929d','#979fa9','#a5acb5'][(R()*4)|0]),s:gl?1.1:(edge?.65:.5)+R()*.45,e:edge})}
 // A second, finer layer adds density without altering the random sequence
 // used by gifts, ornaments or the other interactive stages.
 const extraLeafCount=window.matchMedia('(max-width: 600px)').matches?3200:3300;
@@ -272,7 +272,7 @@ for(let i=0;i<extraLeafCount;i++){
  let y=t-(t-b)*f,r=tierR(tier)*Math.pow(f,.85);
  r*=edge?(.94+LR()*.08):(.7+.3*Math.sqrt(LR()));if(edge)y-=LR()*.014;
  const a=LR()*TAU,h=(y-.13)/.86;
- const palette=h>.72?['#2c8d4c','#38a858','#64bb74']:h>.38?['#1c783f','#238548','#2b914f','#37a05a']:['#0d512e','#135f36','#176b3c','#1c7542'];
+ const palette=h>.72?['#e9edf2','#f3f5f8','#ffffff']:h>.38?['#b7bec8','#c5cbd3','#d3d8de','#dfe3e8']:['#7d8591','#8a929d','#979fa9','#a5acb5'];
  leaves.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,sx:(LR()-.5)*2.4,sy:LR()*1.4-.2,sz:(LR()-.5)*2.4,d:h*.55+LR()*.3,c:palette[(LR()*palette.length)|0],s:.34+LR()*.34,e:edge,micro:true});
 }
 const warm=['#fff6d8','#efc95e','#f6dc8b','#dca638'];
